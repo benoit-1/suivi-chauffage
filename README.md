@@ -172,6 +172,7 @@ Le numéro de version est affiché en bas de chaque écran de l'application. Apr
 
 | Version | Date | Changements |
 |---|---|---|
+| 5.53 | 23 novembre 2026 | Alertes en bandeau humoristique en haut de l’accueil (« Brrr… votre poêle n’a rien mangé », « Le poêle fait la sieste », « C’est l’heure du repas du poêle »). Ambiance de Noël tout le mois de décembre : guirlande lumineuse et bonnet sur le poêle. |
 | 5.52 | 18 novembre 2026 | Statistique : chaque chargement est compté avec le numéro de l’appareil (chargement/xxxx), pour savoir qui note vraiment ses sacs. |
 | 5.51 | 18 novembre 2026 | Nouvelle image d’aperçu pour Facebook (apercu-lien-3.png) avec le nouvel accueil. |
 | 5.50 | 18 novembre 2026 | Tuile « Votre stock » : la date de fin s’affiche (« Jusqu’au 25 décembre », environ 37 jours). |

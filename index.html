@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Suivi pellets, version 5.54 du 23 novembre 2026 -->
+<!-- Suivi pellets, version 5.55 du 23 novembre 2026 -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -840,7 +840,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    L'interface ne parle qu'à « Store » (données) et « Meteo » (météo).
    Données : un fichier JSON dans un dépôt GitHub privé. Météo : Open-Meteo.
    ================================================================== */
-var VERSION='5.54', VERSION_DATE='23 novembre 2026';
+var VERSION='5.55', VERSION_DATE='23 novembre 2026';
 var DEMO=false;
 var BANDS=[{lab:'Moins de 0 °C',lo:-99,hi:0},{lab:'0 à 5 °C',lo:0,hi:5},{lab:'5 à 10 °C',lo:5,hi:10},{lab:'10 à 15 °C',lo:10,hi:15},{lab:'15 °C et plus',lo:15,hi:99}];
 var EXT_SOURCES=[
@@ -1508,7 +1508,7 @@ function feteDuJour(d){
   d=d||new Date();var m=d.getMonth()+1,j=d.getDate(),t=new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime();
   // v3.4 : chaque fête s'affiche 15 jours avant et 15 jours après ; si deux fêtes se chevauchent, la plus proche gagne
   var J=864e5,meilleur=null,ecart=1e9;
-  if((m===11&&j>=29)||(m===12&&j<=6))return 'stnicolas'; // v5.54 : Saint-Nicolas, du 29 novembre au 6 décembre (fêtée dans le Nord et en Belgique)
+  if((m===11&&j>=23)||(m===12&&j<=6))return 'stnicolas'; // v5.55 : Saint-Nicolas, du 23 novembre au 6 décembre (fêtée dans le Nord et en Belgique)
   if(m===12&&j<=26)return 'noel'; // v5.53 : l'ambiance de Noël dure ensuite jusqu'au 26 décembre
   for(var y=d.getFullYear()-1;y<=d.getFullYear()+1;y++){
     var dates=[['noel',new Date(y,11,25)],['nouvelan',new Date(y,0,1)],['halloween',new Date(y,9,31)],['chandeleur',new Date(y,1,2)],['valentin',new Date(y,1,14)],['paques',paques(y)]];

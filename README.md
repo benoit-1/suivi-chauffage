@@ -172,6 +172,7 @@ Le numéro de version est affiché en bas de chaque écran de l'application. Apr
 
 | Version | Date | Changements |
 |---|---|---|
+| 5.55 | 23 novembre 2026 | Saint-Nicolas commence dès le 23 novembre. |
 | 5.54 | 23 novembre 2026 | Saint-Nicolas (29 novembre – 6 décembre) : mandarines, chocolats et spéculoos qui tombent, mitre sur le poêle, l’âne (émoji 🫏) qui traverse l’écran. Noël prend le relais du 7 au 26 décembre. |
 | 5.53 | 23 novembre 2026 | Alertes en bandeau humoristique en haut de l’accueil (« Brrr… votre poêle n’a rien mangé », « Le poêle fait la sieste », « C’est l’heure du repas du poêle »). Ambiance de Noël tout le mois de décembre : guirlande lumineuse et bonnet sur le poêle. |
 | 5.52 | 18 novembre 2026 | Statistique : chaque chargement est compté avec le numéro de l’appareil (chargement/xxxx), pour savoir qui note vraiment ses sacs. |

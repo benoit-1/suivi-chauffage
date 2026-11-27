@@ -172,6 +172,10 @@ Le numéro de version est affiché en bas de chaque écran de l'application. Apr
 
 | Version | Date | Changements |
 |---|---|---|
+| 5.59 | 26 novembre 2026 | Statistique : le département de l’appareil (2 premiers chiffres du code postal, jamais le code complet ; « be » pour la Belgique) est compté une fois par appareil. |
+| 5.58 | 23 novembre 2026 | L’âne se promène sans clémentine sur le dos. |
+| 5.57 | 23 novembre 2026 | L’âne de Saint-Nicolas se promène sur tout l’écran en zigzag (deux tours), sans s’arrêter. Correction : après 20 s sans toucher l’écran, la barre du bas ne disparaît plus. |
+| 5.56 | 23 novembre 2026 | L’âne de Saint-Nicolas s’arrête au milieu de l’écran, mange sa clémentine, regarde derrière lui, puis repart ; il revient toutes les 45 secondes. |
 | 5.55 | 23 novembre 2026 | Saint-Nicolas commence dès le 23 novembre. |
 | 5.54 | 23 novembre 2026 | Saint-Nicolas (29 novembre – 6 décembre) : mandarines, chocolats et spéculoos qui tombent, mitre sur le poêle, l’âne (émoji 🫏) qui traverse l’écran. Noël prend le relais du 7 au 26 décembre. |
 | 5.53 | 23 novembre 2026 | Alertes en bandeau humoristique en haut de l’accueil (« Brrr… votre poêle n’a rien mangé », « Le poêle fait la sieste », « C’est l’heure du repas du poêle »). Ambiance de Noël tout le mois de décembre : guirlande lumineuse et bonnet sur le poêle. |

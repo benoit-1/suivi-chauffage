@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Suivi pellets, version 5.55 du 23 novembre 2026 -->
+<!-- Suivi pellets, version 5.59 du 26 novembre 2026 -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -214,7 +214,8 @@ html[data-fete="nouvelan"] .t.sacs{background:linear-gradient(135deg,#1e1b4b,#00
 
 /* 2.7 : écran de veille */
 #fond.devant{z-index:30}
-html.veille #app{filter:saturate(.85) brightness(.97);transition:filter .6s}
+/* v5.57 : le filtre de veille ne s'applique plus à #app entier (il faisait sortir la barre du bas et l'âne de l'écran) */
+html.veille #app>.wrap>:not(.ane){filter:saturate(.85) brightness(.97);transition:filter .6s}
 #app{transition:filter .3s}
 
 /* 3.1 : mode local */
@@ -811,12 +812,22 @@ body:has(.onglets-bas) .ob-espace{height:8px}
 .poele2 .bonnet{position:absolute;width:52%;left:20%;top:-9%;z-index:3;transform:rotate(-12deg);filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
 @media (prefers-reduced-motion:reduce){.g-amp i{animation:none}}
 @media (min-width:553px){.guirlande{margin:-6px 0 0}}
-/* v5.54 : Saint-Nicolas — mitre sur le poêle et l'âne (émoji) qui traverse l'écran */
+/* v5.57 : Saint-Nicolas — mitre sur le poêle et l'âne (émoji) qui se promène sur tout l'écran */
 .poele2 .bonnet.mitre{width:40%;left:28%;top:-14%;transform:rotate(-8deg)}
-.ane{position:fixed;left:0;bottom:calc(78px + env(safe-area-inset-bottom));width:80px;height:70px;z-index:15;pointer-events:none;animation:aneMarche 13s linear 1s 2 both}
+.ane{position:fixed;left:0;top:0;width:80px;height:70px;z-index:15;pointer-events:none;animation:anePromenade 32s linear 1s 2 both}
 .ane-emo{position:absolute;left:0;bottom:0;font-size:58px;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;animation:aneSaut .45s ease-in-out infinite alternate}
 .ane-man{position:absolute;left:26px;bottom:44px;font-size:22px;line-height:1;animation:aneSaut .45s ease-in-out infinite alternate}
-@keyframes aneMarche{from{transform:translateX(calc(100vw + 10px))}to{transform:translateX(-110px)}}
+@keyframes anePromenade{
+ 0%{transform:translate(calc(100vw + 10px),72vh) scaleX(1)}
+ 19%{transform:translate(4vw,66vh) scaleX(1)}
+ 20%{transform:translate(4vw,66vh) scaleX(-1)}
+ 39%{transform:translate(calc(96vw - 80px),46vh) scaleX(-1)}
+ 40%{transform:translate(calc(96vw - 80px),46vh) scaleX(1)}
+ 59%{transform:translate(4vw,27vh) scaleX(1)}
+ 60%{transform:translate(4vw,27vh) scaleX(-1)}
+ 79%{transform:translate(calc(96vw - 80px),10vh) scaleX(-1)}
+ 80%{transform:translate(calc(96vw - 80px),10vh) scaleX(1)}
+ 100%{transform:translate(-120px,16vh) scaleX(1)}}
 @keyframes aneSaut{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-5px) rotate(3deg)}}
 @media (prefers-reduced-motion:reduce){.ane{display:none}}
 
@@ -840,7 +851,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    L'interface ne parle qu'à « Store » (données) et « Meteo » (météo).
    Données : un fichier JSON dans un dépôt GitHub privé. Météo : Open-Meteo.
    ================================================================== */
-var VERSION='5.55', VERSION_DATE='23 novembre 2026';
+var VERSION='5.59', VERSION_DATE='26 novembre 2026';
 var DEMO=false;
 var BANDS=[{lab:'Moins de 0 °C',lo:-99,hi:0},{lab:'0 à 5 °C',lo:0,hi:5},{lab:'5 à 10 °C',lo:5,hi:10},{lab:'10 à 15 °C',lo:10,hi:15},{lab:'15 °C et plus',lo:15,hi:99}];
 var EXT_SOURCES=[
@@ -949,7 +960,11 @@ function statsDuJour(){try{if(!localStorage.getItem('suivi-stat-appareil')){loca
   statsVisite()}catch(e){}}
 // v5.9 : chaque appareil a un numéro au hasard (4 caractères, rien de personnel) ; une visite = une ouverture (au plus 1 par 30 min)
 function numeroAppareil(){try{var n=localStorage.getItem('suivi-stat-id');if(!n){var c='abcdefghijkmnpqrstuvwxyz23456789';n='';for(var i=0;i<4;i++)n+=c[Math.floor(Math.random()*c.length)];localStorage.setItem('suivi-stat-id',n)}return n}catch(e){return ''}}
-function statsVisite(){try{var t=Date.now(),d=+localStorage.getItem('suivi-stat-ouv')||0;if(t-d<30*60000)return;localStorage.setItem('suivi-stat-ouv',String(t));var n=numeroAppareil();if(n)statistique('visite/'+n+(cfg&&cfg.surnom?'-'+cfg.surnom:''))}catch(e){}}
+// v5.59 : le département (2 premiers chiffres du code postal, jamais le code complet) est envoyé une seule fois par appareil
+function departementStat(){try{var f=S&&S.foyer;if(!f||!f.cp)return '';var cp=String(f.cp).replace(/\s/g,'');
+  if(/^\d{5}$/.test(cp))return /^9[78]/.test(cp)?cp.slice(0,3):cp.slice(0,2);if(/^\d{4}$/.test(cp))return 'be';return 'autre'}catch(e){return ''}}
+function statsDepartement(){try{var dp=departementStat();if(!dp||localStorage.getItem('suivi-stat-dept')===dp)return;localStorage.setItem('suivi-stat-dept',dp);statistique('dept/'+dp)}catch(e){}}
+function statsVisite(){try{statsDepartement();var t=Date.now(),d=+localStorage.getItem('suivi-stat-ouv')||0;if(t-d<30*60000)return;localStorage.setItem('suivi-stat-ouv',String(t));var n=numeroAppareil();if(n)statistique('visite/'+n+(cfg&&cfg.surnom?'-'+cfg.surnom:''))}catch(e){}}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&mode==='pret')statsVisite()});
 function estLocal(){return !!(cfg&&cfg.local)}
 function cacher(pending){if(estLocal())return;lsSet(CACHEKEY,{cfgId:cfgId(),data:donnees(),sha:sha,pending:!!pending})}
@@ -1853,7 +1868,7 @@ function prochainRemplissage(A){var ch=chargementsSaison();if(!ch.length||A.rate
 // v5.53 : les alertes (arrêt, oubli, c'est l'heure) passent dans un bandeau en haut de l'accueil, avec un peu d'humour
 // v5.53 : en décembre, une guirlande qui clignote sous le titre et un bonnet de Noël sur le poêle
 function aneStNicolas(){if(feteDuJour()!=='stnicolas'||!emojiOk('\ud83e\udecf'))return '';
-  return '<div class="ane" aria-hidden="true"><span class="ane-emo">\ud83e\udecf</span><span class="ane-man">\ud83c\udf4a</span></div>'}
+  return '<div class="ane" aria-hidden="true"><span class="ane-emo">\ud83e\udecf</span></div>'}
 // v5.54 : vérifie que le téléphone sait dessiner l'émoji (sinon on ne montre rien plutôt qu'un carré vide)
 var EMOJI_OK={};
 function emojiOk(ch){if(EMOJI_OK[ch]!=null)return EMOJI_OK[ch];var ok=false;

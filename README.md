@@ -172,6 +172,7 @@ Le numéro de version est affiché en bas de chaque écran de l'application. Apr
 
 | Version | Date | Changements |
 |---|---|---|
+| 5.61 | 27 novembre 2026 | Carte « Bravo, … de suivi ! Partagez avec un voisin » (après 2 semaines et 5 chargements ; envoyer le lien ou montrer le QR). Le bandeau « Pensez à commander » et la liste des vendeurs restent en essai, cachés. |
 | 5.59 | 26 novembre 2026 | Statistique : le département de l’appareil (2 premiers chiffres du code postal, jamais le code complet ; « be » pour la Belgique) est compté une fois par appareil. |
 | 5.58 | 23 novembre 2026 | L’âne se promène sans clémentine sur le dos. |
 | 5.57 | 23 novembre 2026 | L’âne de Saint-Nicolas se promène sur tout l’écran en zigzag (deux tours), sans s’arrêter. Correction : après 20 s sans toucher l’écran, la barre du bas ne disparaît plus. |

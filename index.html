@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Suivi pellets, version 5.59 du 26 novembre 2026 -->
+<!-- Suivi pellets, version 5.61 du 27 novembre 2026 -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -830,6 +830,35 @@ body:has(.onglets-bas) .ob-espace{height:8px}
  100%{transform:translate(-120px,16vh) scaleX(1)}}
 @keyframes aneSaut{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-5px) rotate(3deg)}}
 @media (prefers-reduced-motion:reduce){.ane{display:none}}
+/* v5.60 : commander des pellets */
+.bandeau.bd-commande{background:linear-gradient(135deg,#2e9d5b,#1f7a45);box-shadow:0 6px 18px rgba(31,122,69,.3)}
+.bandeau.bd-commande::before,.bandeau.bd-commande::after{background:repeating-linear-gradient(-45deg,#1b2232 0 10px,#b8f0c8 10px 20px);background-size:28.28px 7px}
+.bd-commande .bd-emo{animation:bdChariot 1.8s ease-in-out infinite}
+@keyframes bdChariot{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
+.vd-titre{font-weight:700;margin:4px 0 10px}
+.vd{border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;background:var(--surface)}
+.vd-tete{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.vd-tete b{font-size:1.05rem}
+.vd-part{font-size:.75rem;font-weight:700;color:#1f7a45;background:#dff5e7;border-radius:99px;padding:3px 9px;white-space:nowrap}
+.vd-prix{font-weight:700;color:var(--warm);margin:6px 0 2px}
+.vd-info{font-size:.88rem;color:var(--muted);margin:2px 0}
+.vd-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.vd-b,.vd-maps{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 14px;border-radius:12px;font-weight:700;text-decoration:none}
+.vd-b{background:var(--accent);color:#fff}
+.vd-maps{width:100%;margin-top:6px;background:var(--cold-soft);color:var(--cold);border:1.5px solid color-mix(in srgb,var(--cold) 35%,transparent)}
+.vd-vide{color:var(--muted);margin:4px 0 8px}
+.vd-note{margin-top:12px}
+/* v5.61 : partager avec un voisin */
+.voisin{margin:14px 0;padding:16px;border-radius:20px;background:linear-gradient(135deg,#fff4e6,#ffe7d1);border:1.5px solid #ffc89a;color:#3b2412;box-shadow:0 4px 14px rgba(232,100,26,.12)}
+.vo-tete{display:flex;align-items:center;gap:12px}
+.vo-emo{font-size:2.2rem;line-height:1;animation:voSaute 2.4s ease-in-out infinite}
+@keyframes voSaute{0%,80%,100%{transform:none}88%{transform:translateY(-6px)}}
+.vo-tete b{display:block;font-size:1.08rem}.vo-tete span{font-size:.88rem;color:#7a4a25}
+.voisin p{margin:10px 0 12px;font-size:.95rem;line-height:1.4}
+.vo-btns{display:flex;flex-wrap:wrap;gap:8px}
+.vo-btns button{font:inherit;font-weight:700;font-size:.92rem;border-radius:12px;padding:9px 14px;min-height:44px;cursor:pointer;border:1.5px solid #e8641a}
+.vo-b1{background:#e8641a;color:#fff}.vo-b2{background:#fff;color:#b4470f}.vo-b3{background:none;border-color:#e3c3a5!important;color:#8a6040;font-weight:600}
+@media (prefers-color-scheme:dark){.voisin{background:linear-gradient(135deg,#3a2414,#2b1b10);border-color:#7a4a25;color:#fbe9d8}.vo-tete span{color:#e9b88f}.vo-b2{background:transparent;color:#ffb27a}.vo-b3{color:#e9b88f}}
 
 </style>
 </head>
@@ -851,7 +880,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    L'interface ne parle qu'à « Store » (données) et « Meteo » (météo).
    Données : un fichier JSON dans un dépôt GitHub privé. Météo : Open-Meteo.
    ================================================================== */
-var VERSION='5.59', VERSION_DATE='26 novembre 2026';
+var VERSION='5.61', VERSION_DATE='27 novembre 2026';
 var DEMO=false;
 var BANDS=[{lab:'Moins de 0 °C',lo:-99,hi:0},{lab:'0 à 5 °C',lo:0,hi:5},{lab:'5 à 10 °C',lo:5,hi:10},{lab:'10 à 15 °C',lo:10,hi:15},{lab:'15 °C et plus',lo:15,hi:99}];
 var EXT_SOURCES=[
@@ -1330,7 +1359,7 @@ function vueAccueil(){
   '<div class="t sacs s2"><div><span class="l">Sacs consommés</span><div class="row-b"><span class="v cnt" id="compteur" data-val="'+A.total+'" data-dec="'+(A.total%1?1:0)+'">'+nf(A.total,A.total%1?1:0)+'</span><span class="n">'+(A.first?'depuis le '+dateLongue(A.first.t):'cette saison')+'</span></div></div>'+dessinPoele(fl.k,mai)+'</div>'+tuileStock(A)+'</section>'+
   vuePremiersPas(A)+vuePrevision(A)+
   '<section class="acts"><button class="act a1" data-go="temperatures"><span class="ic" aria-hidden="true">'+IC.thermo+'</span><span><b>Relever les températures</b><span class="s">pièce par pièce, 30 secondes</span></span></button>'+
-  '<button class="act a2" data-go="chargement"><span class="ic" aria-hidden="true">'+IC.sac+'</span><span><b>Ajouter un chargement</b><span class="s">noter les sacs versés</span></span></button></section>'+ligneRemplissage(A)+lignePoele()+(tuileStock(A)?'':vueStock(A))+vuePalette(A)+vueAnDernier(A);
+  '<button class="act a2" data-go="chargement"><span class="ic" aria-hidden="true">'+IC.sac+'</span><span><b>Ajouter un chargement</b><span class="s">noter les sacs versés</span></span></button></section>'+ligneRemplissage(A)+carteVoisin(A)+lignePoele()+(tuileStock(A)?'':vueStock(A))+vuePalette(A)+vueAnDernier(A);
   if(A.last)h+='<p class="last">Dernier chargement : '+quand(A.last.t)+(A.last.par?' par '+esc(A.last.par):'')+'</p>';
   if(A.rate!=null)h+='<p class="last">En moyenne <b>'+nf(A.rate,2)+' sac par jour</b> cette saison</p>';
   h+=lignePartage();
@@ -1879,14 +1908,52 @@ function guirlande(){if(feteDuJour()!=='noel')return '';var c=['#e53935','#ffd23
   return '<div class="guirlande" aria-hidden="true"><svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M0 2 Q6.25 9 12.5 2 T25 2 T37.5 2 T50 2 T62.5 2 T75 2 T87.5 2 T100 2" fill="none" stroke="#2e7d32" stroke-width="1.2" vector-effect="non-scaling-stroke"/></svg><div class="g-amp">'+h+'</div></div>'}
 function bonnetNoel(){if(feteDuJour()==='stnicolas')return '<svg class="bonnet mitre" viewBox="0 0 40 46" aria-hidden="true"><path d="M6 42 4 18C4 10 12 3 20 1c8 2 16 9 16 17l-2 24Z" fill="#c62828"/><path d="M20 1c-3 8-3 30 0 41" stroke="#f4c542" stroke-width="3" fill="none"/><path d="M14 16h12M20 10v12" stroke="#f4c542" stroke-width="3" stroke-linecap="round"/><path d="M5 38h30v6H5z" fill="#f4c542"/></svg>';
   return feteDuJour()==='noel'?'<svg class="bonnet" viewBox="0 0 60 44" aria-hidden="true"><path d="M8 34C14 14 30 2 46 6c6 2 8 10 6 18-3-6-8-9-13-8C30 18 22 26 18 34Z" fill="#d62828"/><circle cx="52" cy="26" r="6" fill="#fff"/><rect x="2" y="30" width="34" height="11" rx="5.5" fill="#fff"/></svg>':''}
+// v5.60 : « Pensez à commander » ~2 semaines avant la fin du stock, quantité conseillée, vendeurs du département
+function besoinSaison(I){try{if(!I||!I.fs||!I.fs.jours||I.fs.jours<=0||I.r<=0)return null;var parJour=I.r/I.fs.jours,n=new Date(),fin=new Date(n.getMonth()>=8?n.getFullYear()+1:n.getFullYear(),3,30);
+  var jours=Math.max(0,(fin-n)/864e5),besoin=Math.max(0,Math.round(parJour*jours-I.r));return {sacs:besoin,palette:F().sacsPalette||72}}catch(e){return null}}
+var COMMANDE_ACTIF=/[?&]commande=1/.test(location.search); // v5.61 : « Pensez à commander » gardé en essai, invisible par défaut
+function bandeauCommande(A,bd){if(!COMMANDE_ACTIF)return '';var I=infoStock(A);if(!I||!I.alerte||I.r<=0)return '';
+  var cle=lsBrut('suivi-commande-ok');if(cle&&Date.now()<+cle)return '';
+  var j=I.fs&&I.fs.jours!=null?I.fs.jours:null,B=besoinSaison(I),q='';
+  if(B&&B.sacs>0){var pal=B.sacs/B.palette;q=' Pour finir l’hiver, il vous faut environ <b>'+B.sacs+' sacs</b>'+(pal>=0.6?' (≈ '+(Math.round(pal*2)/2).toString().replace('.',',')+' palette'+(pal>=1.5?'s':'')+')':'')+'.'}
+  return bd('bd-commande','🛒','Pensez à commander vos pellets !',(j!=null?'Votre stock tient environ <b>'+j+' jour'+(j>1?'s':'')+'</b>'+(I.fs.date?', jusqu’au '+dateLongue(I.fs.date+'T12:00'):'')+'.':'Il vous reste '+nfs(I.r)+' sacs.')+q,
+    '<button type="button" class="bd-b1" data-a="vendeurs">Trouver un vendeur</button><button type="button" class="bd-b2" data-a="commandeOk" data-j="10">C’est commandé</button><button type="button" class="bd-b3" data-a="commandeOk" data-j="3">Plus tard</button>')}
+function deptFoyer(){return departementStat()}
+var VENDEURS=null;
+function chargerVendeurs(){if(VENDEURS)return Promise.resolve(VENDEURS);return fetch('vendeurs.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():{vendeurs:[]}}).catch(function(){return {vendeurs:[]}}).then(function(j){VENDEURS=(j&&j.vendeurs)||[];return VENDEURS})}
+function lienMaps(){var f=F()||{},q='vente granulés bois près de '+[f.commune,f.cp].filter(Boolean).join(' ');return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q)}
+function ouvrirFeuilleVendeurs(){fermerFeuille();var dp=deptFoyer(),nomDp=dp==='be'?'en Belgique':(dp&&dp!=='autre'?'dans le '+dp:'près de chez vous');
+  var o=document.createElement('div');o.className='feuille-fond';
+  o.innerHTML='<div class="feuille" role="dialog" aria-modal="true"><div class="poignee" aria-hidden="true"></div><div class="feuille-barre"><span></span><b>Commander des pellets</b><button type="button" class="f-ok f-fermer">OK</button></div><div class="feuille-corps"><div class="vd-liste"><p class="hint">Recherche des vendeurs '+esc(nomDp)+'…</p></div></div></div>';
+  document.body.appendChild(o);ameliorerFeuille(o);requestAnimationFrame(function(){o.classList.add('ouverte')});statistique('commande/vendeurs'+(dp?'-'+dp:''));
+  chargerVendeurs().then(function(L){var z=o.querySelector('.vd-liste');if(!z)return;
+    var ici=L.filter(function(v){return v&&v.nom&&(v.depts||[]).indexOf(dp)>=0}).sort(function(a,b){return (b.partenaire?1:0)-(a.partenaire?1:0)});
+    var h=ici.length?'<p class="vd-titre">Vendeurs qui livrent '+esc(nomDp)+'</p>'+ici.map(function(v){return '<div class="vd">'+
+        '<div class="vd-tete"><b>'+esc(v.nom)+'</b>'+(v.partenaire?'<span class="vd-part">Partenaire</span>':'')+'</div>'+
+        (v.prix?'<p class="vd-prix">'+esc(v.prix)+'</p>':'')+(v.infos?'<p class="vd-info">'+esc(v.infos)+'</p>':'')+
+        '<div class="vd-btns">'+(v.tel?'<a class="vd-b" href="tel:'+esc(String(v.tel).replace(/[^0-9+]/g,''))+'" data-v="'+esc(v.id||'')+'">📞 Appeler</a>':'')+(v.site&&/^https:\/\//.test(v.site)?'<a class="vd-b" href="'+esc(v.site)+'" target="_blank" rel="noopener" data-v="'+esc(v.id||'')+'">🛒 Commander en ligne</a>':'')+'</div></div>'}).join('')
+      :'<p class="vd-vide">Pas encore de vendeur partenaire '+esc(nomDp)+'.</p>';
+    h+='<a class="vd-maps" href="'+esc(lienMaps())+'" target="_blank" rel="noopener" data-maps="1">📍 Voir les vendeurs autour de '+esc((F()||{}).commune||'chez moi')+' sur la carte</a>'+
+      '<p class="hint vd-note">Les vendeurs marqués « Partenaire » ont choisi d’apparaître dans l’application. Vous êtes vendeur de pellets ? Écrivez-nous pour y figurer.</p>';
+    z.innerHTML=h});
+  o.addEventListener('click',function(ev){if(ev.target===o||ev.target.closest('.f-fermer')){fermerFeuille();return}
+    var a=ev.target.closest('[data-v]');if(a)statistique('commande/vendeur-'+(a.getAttribute('data-v')||'x'));
+    if(ev.target.closest('[data-maps]'))statistique('commande/carte')})}
+// v5.61 : « Partagez avec un voisin » après 2 semaines d'utilisation et 5 chargements, puis tous les 2 mois au plus
+function carteVoisin(A){try{if(!A||!A.first||A.total<5)return '';var jours=Math.floor((Date.now()-A.first.ms)/864e5);if(jours<14)return '';
+  var v=lsBrut('suivi-voisin');if(v==='fait'&&false)return '';if(v&&Date.now()<+v)return '';
+  var dur=jours>=60?Math.floor(jours/30)+' mois':(jours>=28?Math.floor(jours/7)+' semaines':jours+' jours');
+  return '<section class="voisin" aria-label="Partager l’application"><div class="vo-tete"><span class="vo-emo" aria-hidden="true">🏡</span><div><b>Bravo, '+dur+' de suivi !</b><span>'+nfs(A.total)+' sacs notés depuis le '+dateLongue(A.first.t)+'.</span></div></div>'+
+    '<p>Un voisin, un ami ou quelqu’un de la famille se chauffe aussi aux pellets ? Faites-lui découvrir l’application.</p>'+
+    '<div class="vo-btns"><button type="button" class="vo-b1" data-a="voisinPartager">📤 Envoyer le lien</button><button type="button" class="vo-b2" data-a="voisinQR">Montrer le QR</button><button type="button" class="vo-b3" data-a="voisinNon">Plus tard</button></div></section>'}catch(e){return ''}}
 function bandeauAlerte(A){var ae=arretEnCours();
   function bd(cls,emo,titre,sous,btns){return '<section class="bandeau '+cls+'" role="status"><div class="bd-in"><span class="bd-emo" aria-hidden="true">'+emo+'</span><div class="bd-txt"><b>'+titre+'</b>'+(sous?'<span>'+sous+'</span>':'')+'</div></div>'+(btns?'<div class="bd-btns">'+btns+'</div>':'')+'</section>'}
   if(ae)return bd('bd-sieste','😴','Le poêle fait la sieste','Depuis '+quandTxt(ae.du)+'. Ces jours ne comptent pas dans vos calculs.','<button type="button" class="bd-b1" data-a="relance">🔥 Il est relancé</button>');
-  var ms=prochainRemplissage(A);if(ms==null||ms>Date.now())return '';
+  var ms=prochainRemplissage(A);if(ms==null||ms>Date.now())return bandeauCommande(A,bd);
   if(Date.now()-ms>6*36e5&&lsBrut('suivi-rappel-ok')!==String(Math.round(ms/36e5))){var der=A.last?quandTxt(A.last.t):'';
     return bd('bd-faim','🥶','Brrr… votre poêle n’a rien mangé'+(der?' depuis '+der:'')+' !','Il aurait fallu le recharger vers '+quandTxt(dtStr(new Date(ms)))+'. Que s’est-il passé ?',
       '<button type="button" class="bd-b1" data-go="chargement">J’ai oublié de le noter</button><button type="button" class="bd-b2" data-a="arret" data-ms="'+Math.round(ms)+'">Il était arrêté</button><button type="button" class="bd-b3" data-a="rappelOk" data-h="'+Math.round(ms/36e5)+'">Tout va bien</button>')}
-  if(Date.now()-ms>6*36e5)return '';
+  if(Date.now()-ms>6*36e5)return bandeauCommande(A,bd);
   var d=new Date(Math.round(ms/36e5)*36e5);
   return bd('bd-repas','🍽️','C’est l’heure du repas du poêle !','Le remplissage était prévu vers '+d.getHours()+' h.','<button type="button" class="bd-b1" data-go="chargement">Ajouter un chargement</button>')}
 function ligneRemplissage(A){if(arretEnCours())return '';
@@ -2123,6 +2190,12 @@ app.addEventListener('click',function(ev){
   if(a==='feuilleStock'){ouvrirFeuilleDetail();return}
   if(a==='arret'){var msA=+b.getAttribute('data-ms')||Date.now();S.foyer.arrets=(S.foyer.arrets||[]).concat([{id:newId(),du:dtStr(new Date(Math.min(msA,Date.now()))),au:null,par:moi(),maj:Date.now()}]);S.foyer.maj=Date.now();sauver('Poêle à l’arrêt');render();toast('⏸ Noté : ces jours ne compteront pas');return}
   if(a==='relance'){var aeR=arretEnCours();if(aeR){aeR.au=nowDT();aeR.maj=Date.now();S.foyer.maj=Date.now();sauver('Poêle relancé')}render();toast('🔥 Poêle relancé');return}
+  if(a==='vendeurs'){ouvrirFeuilleVendeurs();return}
+  if(a==='voisinPartager'||a==='voisinQR'||a==='voisinNon'){lsPut('suivi-voisin',String(Date.now()+(a==='voisinNon'?30:60)*864e5));statistique('voisin/'+(a==='voisinPartager'?'lien':a==='voisinQR'?'qr':'non'));
+    if(a==='voisinPartager'){var lpv=lienPublic()+'?via=lien';try{if(navigator.share){navigator.share({title:'Suivi pellets',text:'Je suis mes pellets avec cette appli : elle dit combien de sacs on va brûler cette semaine selon la météo 🔥',url:lpv}).catch(function(){})}else navigator.clipboard.writeText(lpv).then(function(){toast('Lien copié : collez-le dans un message')},function(){toast(lpv)})}catch(e){toast(lpv)}}
+    else if(a==='voisinQR'){ouvrirFeuillePartage()}
+    render();return}
+  if(a==='commandeOk'){var jj=+b.getAttribute('data-j')||3;lsPut('suivi-commande-ok',String(Date.now()+jj*864e5));if(jj>=10)statistique('commande/faite');render();toast(jj>=10?'👍 Noté, pensez à ajouter les sacs à leur arrivée':'D’accord, je vous le rappellerai');return}
   if(a==='rappelOk'){lsPut('suivi-rappel-ok',b.getAttribute('data-h'));render();return}
   if(a==='arretSup'){var idS=b.getAttribute('data-id');(S.foyer.arrets||[]).forEach(function(x){if(x.id===idS){x.sup=true;x.maj=Date.now()}});S.foyer.maj=Date.now();sauver('Arrêt supprimé');render();return}
   if(a==='feuillePartage'){ouvrirFeuillePartage();return}

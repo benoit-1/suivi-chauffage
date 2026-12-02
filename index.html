@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Suivi pellets, version 5.61 du 27 novembre 2026 -->
+<!-- Suivi pellets, version 5.63 du 2 décembre 2026 -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -859,6 +859,7 @@ body:has(.onglets-bas) .ob-espace{height:8px}
 .vo-btns button{font:inherit;font-weight:700;font-size:.92rem;border-radius:12px;padding:9px 14px;min-height:44px;cursor:pointer;border:1.5px solid #e8641a}
 .vo-b1{background:#e8641a;color:#fff}.vo-b2{background:#fff;color:#b4470f}.vo-b3{background:none;border-color:#e3c3a5!important;color:#8a6040;font-weight:600}
 @media (prefers-color-scheme:dark){.voisin{background:linear-gradient(135deg,#3a2414,#2b1b10);border-color:#7a4a25;color:#fbe9d8}.vo-tete span{color:#e9b88f}.vo-b2{background:transparent;color:#ffb27a}.vo-b3{color:#e9b88f}}
+.f.confid>span{line-height:1.45}
 
 </style>
 </head>
@@ -880,7 +881,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    L'interface ne parle qu'à « Store » (données) et « Meteo » (météo).
    Données : un fichier JSON dans un dépôt GitHub privé. Météo : Open-Meteo.
    ================================================================== */
-var VERSION='5.61', VERSION_DATE='27 novembre 2026';
+var VERSION='5.63', VERSION_DATE='2 décembre 2026';
 var DEMO=false;
 var BANDS=[{lab:'Moins de 0 °C',lo:-99,hi:0},{lab:'0 à 5 °C',lo:0,hi:5},{lab:'5 à 10 °C',lo:5,hi:10},{lab:'10 à 15 °C',lo:10,hi:15},{lab:'15 °C et plus',lo:15,hi:99}];
 var EXT_SOURCES=[
@@ -1439,7 +1440,7 @@ function vueReglages(){
     [['auto','Automatiques'],['off','Désactivées']].map(function(o){var on=((cfg&&cfg.fetes)||'auto')===o[0];return '<button type="button" role="radio" aria-checked="'+on+'" data-a="fetes" data-n="'+o[0]+'" class="'+(on?'on':'')+'">'+o[1]+'</button>'}).join('')+'</div></div>'+
     '<div class="f"><span>Bruit des granulés (à l’ouverture quand on touche l’écran, et après un chargement)</span><div class="seg" role="radiogroup" aria-label="Bruit des granulés">'+
     [['on','Oui'],['off','Non']].map(function(o){var on=((cfg&&cfg.son)||'on')===o[0];return '<button type="button" role="radio" aria-checked="'+on+'" data-a="son" data-n="'+o[0]+'" class="'+(on?'on':'')+'">'+o[1]+'</button>'}).join('')+'</div></div>'+
-    (COMPTEUR?'<div class="f"><span>Statistiques anonymes (nombre d’appareils, sans aucune donnée personnelle ni relevé)</span><div class="seg" role="radiogroup" aria-label="Statistiques anonymes">'+
+    (COMPTEUR?'<div class="f confid"><span><b>🔒 Confidentialité</b><br>Vos relevés (sacs, températures) restent sur cet appareil. L’application envoie seulement des statistiques anonymes pour compter ses utilisateurs : ouvertures, nombre de chargements et département (les 2 premiers chiffres du code postal). Aucun nom, aucune adresse, aucun compte.<br><br>Envoyer ces statistiques anonymes :</span><div class="seg" role="radiogroup" aria-label="Statistiques anonymes">'+
       [['on','Oui'],['off','Non']].map(function(o){var on=((cfg&&cfg.stats)||'on')===o[0];return '<button type="button" role="radio" aria-checked="'+on+'" data-a="stats" data-n="'+o[0]+'" class="'+(on?'on':'')+'">'+o[1]+'</button>'}).join('')+'</div><small class="num-app">Numéro de cet appareil : <b>'+esc(numeroAppareil())+'</b></small>'+(!estLocal()?'<form id="fSurnom" class="surnom"><label class="f">Nom de cet appareil dans le compteur (facultatif)<input name="n" maxlength="20" placeholder="ex. papa" value="'+esc((cfg&&cfg.surnom)||'')+'"></label><button type="submit">OK</button></form>':'')+'</div>':'')+
     '</section>';
   // v3.6 : faire connaître l'application (lien public, sans aucune donnée ni clé)
@@ -2047,7 +2048,16 @@ function vuePalette(A){
 
 // v5.2 : prévision de consommation (météo des 16 prochains jours × votre consommation selon le froid)
 var PREV={};
-function tauxPour(A,T){ // sacs par jour prévus pour une température moyenne T
+// v5.63 : recalage sur les derniers jours. On compare ce que le calcul aurait prévu pour vos 5 derniers chargements (7 derniers jours)
+// avec ce que vous avez vraiment brûlé, et on corrige d'autant (entre ×0,75 et ×1,6). Le calcul réagit ainsi vite à un poêle réglé plus fort,
+// à une vague de froid ou à des sacs plus petits, au lieu de rester sur la moyenne de toute la saison.
+function corrRecente(A){try{var lim=Date.now()-7*864e5,iv=(A.iv||[]).filter(function(x){return parseDT(x.to)>=lim&&x.days>0}).slice(-5);
+  if(iv.length<2)return 1;var reel=0,prevu=0;
+  iv.forEach(function(x){var T=x.ext!=null?x.ext:A.extMoy;var r=T!=null?tauxBase(A,T):A.rate;if(r==null)return;reel+=x.sacs;prevu+=r*x.days});
+  if(!prevu||!reel)return 1;var f=reel/prevu;
+  var poids=Math.min(1,iv.length/4);f=1+(f-1)*poids;return Math.max(0.75,Math.min(1.6,f))}catch(e){return 1}}
+function tauxPour(A,T){var r=tauxBase(A,T);if(r==null)return null;if(A._corr==null)A._corr=corrRecente(A);return Math.max(0,Math.min(4,r*A._corr))}
+function tauxBase(A,T){ // sacs par jour prévus pour une température moyenne T (sans recalage)
   var r=null;
   // v5.15 : la droite « selon le froid » n'est utilisée que si elle est fiable (assez de mesures, assez d'écart de températures, T proche du vécu) ;
   // sinon on part de votre moyenne réelle, corrigée par l'écart au chauffage (degrés-jours), ce qui ne s'emballe pas

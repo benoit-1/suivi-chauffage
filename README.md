@@ -172,6 +172,8 @@ Le numéro de version est affiché en bas de chaque écran de l'application. Apr
 
 | Version | Date | Changements |
 |---|---|---|
+| 5.63 | 2 décembre 2026 | Prévisions recalées sur les derniers jours : on compare ce que le calcul prévoyait pour les 5 derniers chargements (7 jours) avec ce qui a vraiment été brûlé, et on corrige (×0,75 à ×1,6). L’heure du prochain remplissage, la date de fin du stock et la prévision de la semaine suivent mieux un poêle qui consomme plus que la moyenne. |
+| 5.62 | 27 novembre 2026 | Réglages : rubrique « Confidentialité » qui dit clairement ce qui est envoyé (statistiques anonymes : ouvertures, nombre de chargements, département) et ce qui reste sur l’appareil. |
 | 5.61 | 27 novembre 2026 | Carte « Bravo, … de suivi ! Partagez avec un voisin » (après 2 semaines et 5 chargements ; envoyer le lien ou montrer le QR). Le bandeau « Pensez à commander » et la liste des vendeurs restent en essai, cachés. |
 | 5.59 | 26 novembre 2026 | Statistique : le département de l’appareil (2 premiers chiffres du code postal, jamais le code complet ; « be » pour la Belgique) est compté une fois par appareil. |
 | 5.58 | 23 novembre 2026 | L’âne se promène sans clémentine sur le dos. |

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Suivi pellets, version 5.63 du 2 décembre 2026 -->
+<!-- Suivi pellets, version 5.64 du 2 décembre 2026 -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -881,7 +881,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    L'interface ne parle qu'à « Store » (données) et « Meteo » (météo).
    Données : un fichier JSON dans un dépôt GitHub privé. Météo : Open-Meteo.
    ================================================================== */
-var VERSION='5.63', VERSION_DATE='2 décembre 2026';
+var VERSION='5.64', VERSION_DATE='2 décembre 2026';
 var DEMO=false;
 var BANDS=[{lab:'Moins de 0 °C',lo:-99,hi:0},{lab:'0 à 5 °C',lo:0,hi:5},{lab:'5 à 10 °C',lo:5,hi:10},{lab:'10 à 15 °C',lo:10,hi:15},{lab:'15 °C et plus',lo:15,hi:99}];
 var EXT_SOURCES=[
@@ -1200,6 +1200,9 @@ function analyse(){
     var man=dedans.map(function(x){return x.r.ext}).filter(function(v){return v!=null});
     var au=autoExt(a,b),ext=src==='manuel'?avg(man):(src==='les2'?(man.length?avg(man):au):au);
     iv.push({from:g[i].t,to:g[i+1].t,days:days,sacs:g[i].sacs,rate:g[i].sacs/days,ext:ext,int:avg(ints)})}
+  // v5.64 : un écart plus de 2,5 fois plus long que d'habitude (poêle éteint qu'on a oublié de signaler) ne compte pas dans les calculs
+  var ivTous=iv;if(iv.length>=4){var dd=iv.map(function(x){return x.days/Math.max(x.sacs,0.1)}).sort(function(p,q){return p-q}),medD=dd[Math.floor(dd.length/2)];
+    iv.forEach(function(x){x.anormal=x.days/Math.max(x.sacs,0.1)>Math.max(1.5,2.5*medD)});iv=iv.filter(function(x){return !x.anormal})}
   var total=sum(ch.map(function(c){return c.sacs}));
   var dIv=sum(iv.map(function(x){return x.days})),sIv=sum(iv.map(function(x){return x.sacs}));
   var withE=iv.filter(function(x){return x.ext!=null}),dE=sum(withE.map(function(x){return x.days}));
@@ -1216,7 +1219,7 @@ function analyse(){
     rel.forEach(function(r){var v=tempPiece(r,pc);if(v==null)return;all.push(v);var e=r.ext!=null?r.ext:(jourMeteo(r.t)||{}).moy;if(e!=null)(e<5?froid:doux).push(v);
       if(i>0){var v0=tempPiece(r,ref0);if(v0!=null)ec.push(v-v0)}});
     return {nom:pc.nom,n:all.length,moy:avg(all),min:all.length?Math.min.apply(null,all):null,max:all.length?Math.max.apply(null,all):null,froid:avg(froid),doux:avg(doux),ecart:i>0?avg(ec):null}});
-  return {rel:rel,ch:ch,iv:iv,total:total,rate:dIv?sIv/dIv:null,extMoy:extMoy,bands:bands,reg:reg,sig:sig,salles:salles,
+  return {rel:rel,ch:ch,iv:iv,ivTous:ivTous,total:total,rate:dIv?sIv/dIv:null,extMoy:extMoy,bands:bands,reg:reg,sig:sig,salles:salles,
     first:g[0]||null,last:g[g.length-1]||null,cout:total*R.prixSac,kg:total*R.poidsSac,dernierReleve:rel[rel.length-1]||null}
 }
 function predict(reg,t){return Math.max(0,reg.a+reg.b*t)}
@@ -1950,29 +1953,28 @@ function carteVoisin(A){try{if(!A||!A.first||A.total<5)return '';var jours=Math.
 function bandeauAlerte(A){var ae=arretEnCours();
   function bd(cls,emo,titre,sous,btns){return '<section class="bandeau '+cls+'" role="status"><div class="bd-in"><span class="bd-emo" aria-hidden="true">'+emo+'</span><div class="bd-txt"><b>'+titre+'</b>'+(sous?'<span>'+sous+'</span>':'')+'</div></div>'+(btns?'<div class="bd-btns">'+btns+'</div>':'')+'</section>'}
   if(ae)return bd('bd-sieste','😴','Le poêle fait la sieste','Depuis '+quandTxt(ae.du)+'. Ces jours ne comptent pas dans vos calculs.','<button type="button" class="bd-b1" data-a="relance">🔥 Il est relancé</button>');
-  var ms=prochainRemplissage(A);if(ms==null||ms>Date.now())return bandeauCommande(A,bd);
+  var fenB=fenetreRemplissage(A),ms=fenB&&fenB.ms;if(ms==null||fenB.tot>Date.now())return bandeauCommande(A,bd);
   if(Date.now()-ms>6*36e5&&lsBrut('suivi-rappel-ok')!==String(Math.round(ms/36e5))){var der=A.last?quandTxt(A.last.t):'';
     return bd('bd-faim','🥶','Brrr… votre poêle n’a rien mangé'+(der?' depuis '+der:'')+' !','Il aurait fallu le recharger vers '+quandTxt(dtStr(new Date(ms)))+'. Que s’est-il passé ?',
       '<button type="button" class="bd-b1" data-go="chargement">J’ai oublié de le noter</button><button type="button" class="bd-b2" data-a="arret" data-ms="'+Math.round(ms)+'">Il était arrêté</button><button type="button" class="bd-b3" data-a="rappelOk" data-h="'+Math.round(ms/36e5)+'">Tout va bien</button>')}
   if(Date.now()-ms>6*36e5)return bandeauCommande(A,bd);
   var d=new Date(Math.round(ms/36e5)*36e5);
-  return bd('bd-repas','🍽️','C’est l’heure du repas du poêle !','Le remplissage était prévu vers '+d.getHours()+' h.','<button type="button" class="bd-b1" data-go="chargement">Ajouter un chargement</button>')}
+  return bd('bd-repas','🍽️','C’est l’heure du repas du poêle !',ms>Date.now()?'D’après vos derniers jours, la réserve peut être vide dès maintenant (au plus tard vers '+d.getHours()+' h).':'Le remplissage était prévu vers '+d.getHours()+' h.','<button type="button" class="bd-b1" data-go="chargement">Ajouter un chargement</button>')}
+// v5.64 : une fourchette plutôt qu'une heure précise. Le début vient de vos écarts les plus courts des derniers jours ;
+// l'alerte « c'est l'heure » arrive au début de la fourchette, pour ne plus tomber à court.
+function fenetreRemplissage(A){var ms=prochainRemplissage(A);if(ms==null)return null;
+  var ch=chargementsSaison(),dep=ch.length?parseDT(ch[ch.length-1].t):ms,h=(A.iv||[]).slice(-7).map(function(x){return x.days/Math.max(x.sacs,0.1)}).sort(function(p,q){return p-q});
+  var f=1;if(h.length>=3){var med=h[Math.floor(h.length/2)],q=h[Math.floor((h.length-1)*0.2)];f=Math.max(0.6,Math.min(1,q/med))}
+  var tot=dep+(ms-dep)*f;if(ms-tot<2*36e5)tot=ms;return {tot:tot,ms:ms}}
+function quandH(x){var d=new Date(Math.round(x/36e5)*36e5),now=new Date(),j0=new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime(),jd=Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime()-j0)/864e5);
+  return {j:jd===0?'aujourd’hui':(jd===1?'demain':(jd===-1?'hier':(jd>1&&jd<7?d.toLocaleDateString('fr-FR',{weekday:'long'}):'le '+fD.format(d)))),h:d.getHours()}}
 function ligneRemplissage(A){if(arretEnCours())return '';
-  var ms0=prochainRemplissage(A);if(ms0!=null&&ms0<=Date.now())return '';
-  var ae=null;
-  if(ae)return '<div class="remplir arret-l"><p>⏸ <b>Poêle à l’arrêt</b> depuis '+quandTxt(ae.du)+'. Ces jours ne comptent pas dans vos calculs.</p><button type="button" class="btn-relance" data-a="relance">🔥 Le poêle est relancé</button></div>';
-  var ms=prochainRemplissage(A);if(ms==null)return '';
-  if(Date.now()-ms>6*36e5&&lsBrut('suivi-rappel-ok')!==String(Math.round(ms/36e5))){var der=A.last?quandTxt(A.last.t):'';
-    return '<div class="remplir rappel"><p>🤔 <b>Pas de chargement noté'+(der?' depuis '+der:'')+'.</b> Il aurait fallu recharger vers '+quandTxt(dtStr(new Date(ms)))+'. Que s’est-il passé ?</p>'+
-      '<div class="rappel-btns"><button type="button" data-go="chargement">J’ai oublié de le noter</button><button type="button" data-a="arret" data-ms="'+Math.round(ms)+'">Le poêle était arrêté</button><button type="button" class="discret" data-a="rappelOk" data-h="'+Math.round(ms/36e5)+'">Tout va bien</button></div></div>'}
-  var d=new Date(Math.round(ms/36e5)*36e5),now=new Date(),j0=new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime(),jd=Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime()-j0)/864e5);
-  var jourTxt=jd===0?'aujourd’hui':(jd===1?'demain':(jd===-1?'hier':(jd>1&&jd<7?d.toLocaleDateString('fr-FR',{weekday:'long'}):'le '+fD.format(d))));
-  var hTxt=d.getHours()+' h';
-  if(ms<Date.now())return '<p class="remplir urgent">⏱ Le remplissage était prévu '+jourTxt+' vers '+hTxt+' : c’est le moment de recharger.</p>';
-  return '<p class="remplir">⏱ Prochain remplissage prévu <b>'+jourTxt+' vers '+hTxt+'</b></p>'}
-
-// v5.16 : comparaison avec l'hiver dernier (idée de Benoît) : « vous êtes à 2 sacs de plus que l'an dernier à la même date »
-var AN={cle:'',jours:null,enCours:false};
+  var fen=fenetreRemplissage(A);if(!fen||fen.tot<=Date.now())return '';
+  var b=quandH(fen.ms),a=quandH(fen.tot),txt;
+  if(fen.tot>=fen.ms-36e5||(a.j===b.j&&a.h===b.h))txt=b.j+' vers '+b.h+' h';
+  else if(a.j===b.j)txt=b.j+' entre '+a.h+' h et '+b.h+' h';
+  else txt='entre '+a.j+' '+a.h+' h et '+b.j+' '+b.h+' h';
+  return '<p class="remplir">⏱ Prochain remplissage prévu <b>'+txt+'</b></p>'}
 function nfs(x){return nf(x,Math.abs(x%1)>1e-9?1:0)}
 function anDernier(){var x=S&&S.foyer&&S.foyer.anDernier;return x&&x.sacs>0&&x.debut&&x.fin&&x.fin>x.debut?x:null}
 function meteoAnDernier(){var x=anDernier(),R=S&&S.foyer;if(!x||!R||R.lat==null)return;

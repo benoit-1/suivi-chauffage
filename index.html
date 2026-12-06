@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Suivi pellets, version 5.68 du 2 décembre 2026 -->
+<!-- Suivi pellets, version 5.69 du 2 décembre 2026 -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -1016,6 +1016,19 @@ body:has(.onglets-bas) .ob-espace{height:8px}
  .cs-alerte{font-size:.8rem;margin-top:4px}.cs-btns{margin-top:6px}.cs-btns button{min-height:38px;font-size:.8rem}
 }
 
+/* v5.69 : l'alerte est dans la case Prochain rechargement */
+.carte-rc{display:block}
+.rc-main{display:flex;align-items:center;gap:10px;width:100%;background:none!important;border:0;padding:0;font:inherit;text-align:left;color:inherit;cursor:pointer;box-shadow:none;min-height:0}
+.carte-rc.sieste{background:linear-gradient(140deg,#4b5a78,#36415a)}
+.rc-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.rc-btns button{flex:1 1 auto;min-height:36px;border-radius:999px;font:inherit;font-weight:700;font-size:.8rem;padding:4px 10px;cursor:pointer;white-space:nowrap}
+.rc-b1{background:#fff!important;color:#9a3412!important;border:0}
+.rc-b2{background:rgba(255,255,255,.14)!important;color:#fff!important;border:1px solid rgba(255,255,255,.45)}
+.carte-rc.urgent .rc-q{font-size:clamp(1rem,4.4vw,1.15rem)}
+
+.rc-btns{flex-wrap:nowrap;gap:5px}
+.rc-btns button{flex:1 1 0;min-width:0;padding:4px 6px;font-size:.74rem}
+
 </style>
 </head>
 <body>
@@ -1036,7 +1049,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    L'interface ne parle qu'à « Store » (données) et « Meteo » (météo).
    Données : un fichier JSON dans un dépôt GitHub privé. Météo : Open-Meteo.
    ================================================================== */
-var VERSION='5.68', VERSION_DATE='6 décembre 2026';
+var VERSION='5.69', VERSION_DATE='6 décembre 2026';
 var DEMO=false;
 var BANDS=[{lab:'Moins de 0 °C',lo:-99,hi:0},{lab:'0 à 5 °C',lo:0,hi:5},{lab:'5 à 10 °C',lo:5,hi:10},{lab:'10 à 15 °C',lo:10,hi:15},{lab:'15 °C et plus',lo:15,hi:99}];
 var EXT_SOURCES=[
@@ -1556,14 +1569,18 @@ function texteRemplissage(A){if(arretEnCours())return null;var fen=fenetreRempli
   else if(a.j===b.j)txt=b.j+' entre '+a.h+' h et '+b.h+' h';
   else txt='entre '+a.j+' '+a.h+' h et '+b.j+' '+b.h+' h';
   return {txt:txt,passe:fen.tot<=Date.now()}}
-function carteRecharge(A,fl,mai){var ae=arretEnCours(),T=texteRemplissage(A),titre,sous;
-  if(ae){titre='Poêle à l’arrêt';sous='depuis '+quandTxt(ae.du)}
-  else if(T&&T.passe){titre='<span class="rc-mtn">C’est le moment !</span>';sous='la réserve doit être presque vide'}
-  else if(T){titre=T.txt;sous=''}
+function carteRecharge(A,fl,mai){var ae=arretEnCours(),fen=ae?null:fenetreRemplissage(A),T=texteRemplissage(A),titre,sous='',btns='',cls='',now=Date.now();
+  if(ae){cls=' sieste';titre='😴 Poêle à l’arrêt';sous='depuis '+quandTxt(ae.du)+' · ces jours ne comptent pas';btns='<button type="button" class="rc-b1" data-a="relance">🔥 Il est relancé</button>'}
+  else if(fen&&now-fen.ms>6*36e5&&lsBrut('suivi-rappel-ok')!==String(Math.round(fen.ms/36e5))){cls=' urgent';titre='🥶 Rien noté'+(A.last?' depuis '+quandTxt(A.last.t):'');sous='Prévu '+quandTxt(dtStr(new Date(fen.ms)))+'. Que s’est-il passé ?';
+    btns='<button type="button" class="rc-b1" data-go="chargement">J’ai oublié</button><button type="button" class="rc-b2" data-a="arret" data-ms="'+Math.round(fen.ms)+'">Poêle arrêté</button><button type="button" class="rc-b2" data-a="rappelOk" data-h="'+Math.round(fen.ms/36e5)+'">Tout va bien</button>'}
+  else if(fen&&fen.tot<=now&&lsBrut('suivi-repas-passe')!==String(Math.round(fen.ms/36e5))){cls=' urgent';titre='🍽️ C’est le moment !';var d=new Date(Math.round(fen.ms/36e5)*36e5);sous=fen.ms>now?'la réserve peut être vide, au plus tard vers '+d.getHours()+' h':'c’était prévu vers '+d.getHours()+' h';
+    btns='<button type="button" class="rc-b1" data-go="chargement">Recharger</button><button type="button" class="rc-b2" data-a="repasPasser" data-h="'+Math.round(fen.ms/36e5)+'">Passer</button>'}
+  else if(fen&&fen.tot<=now){var d2=new Date(Math.round(fen.ms/36e5)*36e5);titre='Prévu vers '+d2.getHours()+' h';sous='touchez pour noter un chargement'}
+  else if(T){titre=T.txt}
   else{titre='—';sous=nbChargements()?'encore quelques chargements pour la prévoir':'notez votre premier chargement'}
-  return '<button type="button" class="carte-rc'+(T&&T.passe?' urgent':'')+'" data-go="chargement" aria-label="Prochain rechargement : ajouter un chargement">'+dessinPoele(fl.k,mai)+
-    '<span class="rc-txt"><span class="rc-l">⏱ Prochain rechargement</span><b class="rc-q">'+titre+'</b>'+(sous?'<span class="rc-s">'+sous+'</span>':'')+
-    (A.last?'<span class="rc-d">Dernier : '+quand(A.last.t)+'</span>':'')+'</span></button>'}
+  return '<section class="carte-rc'+cls+'"><button type="button" class="rc-main" data-go="chargement" aria-label="Prochain rechargement : ajouter un chargement">'+dessinPoele(fl.k,mai)+
+    '<span class="rc-txt">'+(cls?'':'<span class="rc-l">⏱ Prochain rechargement</span>')+'<b class="rc-q">'+titre+'</b>'+(sous?'<span class="rc-s">'+sous+'</span>':'')+
+    (A.last&&!cls?'<span class="rc-d">Dernier : '+quand(A.last.t)+'</span>':'')+'</span></button>'+(btns?'<div class="rc-btns">'+btns+'</div>':'')+'</section>'}
 function carteStock(A,court){var I=infoStock(A);
   if(!I)return '<section class="carte-stk vide"><div class="cs-tete"><b>📦 Mon stock</b></div><p class="cs-p">Indiquez combien de sacs vous avez en réserve : chaque chargement les décomptera, et l’application vous dira jusqu’à quand vous tenez.</p><div class="cs-btns"><button type="button" class="cs-b1" data-a="feuilleInv">Indiquer mon stock</button></div></section>';
   var ref=Math.max(I.r,(I.E.reste||0)+(I.E.conso||0),1),pc=Math.max(0,Math.min(100,Math.round(I.r/ref*100))),j=I.fs&&I.fs.jours!=null?I.fs.jours:null;
@@ -1582,12 +1599,12 @@ function tuileStock(A){var I=infoStock(A);if(!I)return '';var ref=Math.max(I.r,(
 function vueAccueil(){
   var A=analyse(),fl=flamme(A),d=dehorsMaintenant();fl.k=tailleFlamme(d&&d.v);var dr=A.dernierReleve,ni=dr?Object.keys(dr.temps||{}).length:0,mai=dr?intOf(dr):null;
   var h='<div class="wrap">'+
-  '<header class="top top2"><div><h1>'+svgLogo()+'Suivi pellets'+(feteDuJour()?' <span class="fete" title="'+FETES[feteDuJour()].nom+'">'+FETES[feteDuJour()].ico+'</span>':'')+'</h1></div><button class="gear" data-go="reglages" aria-label="Réglages">⚙︎</button><div class="meta"><p class="sub"><span class="sky">'+cielIcone()+'</span>Météo · '+esc(F().commune)+'</p><p class="sync" id="status">'+statusHTML()+'</p></div></header>'+guirlande()+aneStNicolas()+bandeauAlerte(A)+
+  '<header class="top top2"><div><h1>'+svgLogo()+'Suivi pellets'+(feteDuJour()?' <span class="fete" title="'+FETES[feteDuJour()].nom+'">'+FETES[feteDuJour()].ico+'</span>':'')+'</h1></div><button class="gear" data-go="reglages" aria-label="Réglages">⚙︎</button><div class="meta"><p class="sub"><span class="sky">'+cielIcone()+'</span>Météo · '+esc(F().commune)+'</p><p class="sync" id="status">'+statusHTML()+'</p></div></header>'+guirlande()+aneStNicolas()+bandeauAlerte(A,true)+
   (ui.viaInvitation&&!estInstallee()&&(/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&'ontouchend' in document))?'<section class="card install"><h2>📲 Installez-la maintenant</h2><p class="hint">Touchez <b>Partager</b> puis <b>Sur l’écran d’accueil</b>, puis <b>Ajouter</b>, <b>avant</b> de quitter cette page : l’icône gardera la connexion.</p></section>':'')+
   '<section class="big2 v566" aria-label="Températures">'+
   '<div class="t ext"><span class="t-ic">'+IC.thermo+'</span><span class="l">Dehors <span class="sky">'+cielIcone()+'</span></span><span class="v">'+(d.v!=null?'<span class="cnt" data-val="'+d.v+'" data-dec="1">'+nf(d.v,1)+'</span><small>°C</small>':'—')+'</span><span class="n">'+esc(d.note)+(cielTexte()?' · '+esc(cielTexte()):'')+'</span></div>'+
   '<button type="button" class="t int t-btn" data-go="temperatures" aria-label="Maison : relever les températures"><span class="t-ic">'+IC.maison+'</span><span class="l">Maison</span><span class="v">'+(mai!=null?'<span class="cnt" data-val="'+mai+'" data-dec="1">'+nf(mai,1)+'</span><small>°C</small>':'—')+'</span><span class="relever">✏️ Relever</span></button></section>'+
-  carteRecharge(A,fl,mai)+bandeauPartage()+carteStock(A,true)+'<span id="compteur" hidden>'+nf(A.total,A.total%1?1:0)+'</span>'+vuePremiersPas(A)+lignePoele();
+  (function(){var rc=carteRecharge(A,fl,mai);return rc+(/carte-rc (urgent|sieste)/.test(rc)?'':bandeauPartage())})()+carteStock(A,true)+'<span id="compteur" hidden>'+nf(A.total,A.total%1?1:0)+'</span>'+vuePremiersPas(A)+lignePoele();
 
   if(estLocal()){var ds=cfg.sauvegarde,nb=S.chargements.length+S.releves.length;if(nb>=10&&(!ds||Date.now()-parseDT(ds)>30*864e5))h+='<button class="lnk rappel-court" data-go="reglages">💾 Pensez à sauvegarder vos relevés</button>'}
   h+='</div>'+barreOnglets('accueil');
@@ -2230,8 +2247,9 @@ function carteVoisin(A){try{if(!A||!A.first||A.total<5)return '';var jours=Math.
   return '<section class="voisin" aria-label="Partager l’application"><div class="vo-tete"><span class="vo-emo" aria-hidden="true">🏡</span><div><b>Bravo, '+dur+' de suivi !</b><span>'+nfs(A.total)+' sacs notés depuis le '+dateLongue(A.first.t)+'.</span></div></div>'+
     '<p>Un voisin, un ami ou quelqu’un de la famille se chauffe aussi aux pellets ? Faites-lui découvrir l’application.</p>'+
     '<div class="vo-btns"><button type="button" class="vo-b1" data-a="voisinPartager">📤 Envoyer le lien</button><button type="button" class="vo-b2" data-a="voisinQR">Montrer le QR</button><button type="button" class="vo-b3" data-a="voisinNon">Plus tard</button></div></section>'}catch(e){return ''}}
-function bandeauAlerte(A){var ae=arretEnCours();
+function bandeauAlerte(A,court){var ae=arretEnCours();
   function bd(cls,emo,titre,sous,btns){return '<section class="bandeau '+cls+'" role="status"><div class="bd-in"><span class="bd-emo" aria-hidden="true">'+emo+'</span><div class="bd-txt"><b>'+titre+'</b>'+(sous?'<span>'+sous+'</span>':'')+'</div></div>'+(btns?'<div class="bd-btns">'+btns+'</div>':'')+'</section>'}
+  if(court)return bandeauCommande(A,bd); // v5.69 : sur l'accueil, l'alerte est dans la case « Prochain rechargement »
   if(ae)return bd('bd-sieste','😴','Le poêle fait la sieste','Depuis '+quandTxt(ae.du)+'. Ces jours ne comptent pas dans vos calculs.','<button type="button" class="bd-b1" data-a="relance">🔥 Il est relancé</button>');
   var fenB=fenetreRemplissage(A),ms=fenB&&fenB.ms;if(ms==null||fenB.tot>Date.now())return bandeauCommande(A,bd);
   if(Date.now()-ms>6*36e5&&lsBrut('suivi-rappel-ok')!==String(Math.round(ms/36e5))){var der=A.last?quandTxt(A.last.t):'';
@@ -2508,6 +2526,7 @@ app.addEventListener('click',function(ev){
   else if(a==='plus'||a==='moins'||a==='set'){ui.charge=a==='set'?+b.getAttribute('data-n'):Math.max(0.5,Math.min(10,ui.charge+(a==='plus'?0.5:-0.5)));var cv=document.getElementById('cv');if(cv){cv.textContent=nf(ui.charge,ui.charge%1?1:0);cv.nextSibling.textContent=ui.charge>=2?'sacs':'sac';cv.classList.remove('pop');void cv.offsetWidth;cv.classList.add('pop')}}
   else if(a==='heure'){ui.autreHeure=true;render()}
   else if(a==='partageVoisin'){b.classList.remove('appel');statistique('voisin/bandeau');feuillePartager()}
+  else if(a==='repasPasser'){lsPut('suivi-repas-passe',b.getAttribute('data-h'));render();toast('D’accord, on n’insiste pas')}
   else if(a==='sousStats'){ui.sousStats=b.getAttribute('data-s');render();try{window.scrollTo(0,0)}catch(e){}}
   else if(a==='pieceVue'){var pv=b.getAttribute('data-p');ui.pieceVue=pv?pv:null;var y0=window.scrollY;render();try{window.scrollTo(0,y0)}catch(e){}}
   else if(a==='onglet'){ui.onglet=b.getAttribute('data-o');render()}

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Suivi pellets, version 5.66 du 2 décembre 2026 -->
+<!-- Suivi pellets, version 5.68 du 2 décembre 2026 -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -952,6 +952,70 @@ body:has(.onglets-bas) .ob-espace{height:8px}
 .ac-tete div{display:flex;flex-direction:column}
 .ac-tete b{font-size:1.02rem}.ac-tete span{font-size:.88rem;color:var(--muted)}
 
+/* v5.67 : accueil compact, tout sur un écran de téléphone */
+.top2{position:relative}
+.partage-top{position:absolute;top:4px;right:52px;display:inline-flex;align-items:center;gap:5px;height:38px;padding:0 12px;border-radius:999px;border:1.5px solid var(--accent);background:var(--surface);color:var(--accent);font:inherit;font-weight:700;font-size:.85rem;cursor:pointer;white-space:nowrap}
+.partage-top span{font-size:1rem}
+.big2.v566{gap:10px;margin-top:10px}
+.big2.v566 .t.ext,.big2.v566 .t.int{min-height:0!important;padding:10px 10px!important;grid-template-columns:30px minmax(0,1fr)!important;column-gap:8px;border-radius:18px}
+.big2.v566 .t-ic{width:30px!important;height:40px!important}
+.big2.v566 .t .l{font-size:.95rem!important}
+.big2.v566 .t .v{font-size:clamp(1.6rem,7.5vw,2.1rem)!important;line-height:1.1}
+.big2.v566 .t.int .relever{font-size:.75rem;margin-top:2px;white-space:nowrap}
+.carte-rc{min-height:0;padding:14px 14px 10px 10px;gap:10px;margin-top:10px;border-radius:18px}
+.carte-rc .poele2{width:50px;height:86px}
+.rc-l{font-size:.8rem}
+.rc-q{font-size:clamp(1rem,4.6vw,1.2rem)}
+.rc-s{font-size:.8rem}
+.rc-d{font-size:.75rem;margin-top:2px}
+.carte-stk{margin-top:10px;padding:10px 14px 12px;border-radius:18px}
+.cs-ligne{margin:4px 0 6px;gap:4px 12px}
+.cs-n{font-size:2rem}
+.cs-n small{font-size:.95rem}
+.cs-fin{font-size:.85rem}
+.cs-alerte{margin:6px 0 0;font-size:.85rem}
+.cs-btns{margin-top:8px;gap:8px}
+.cs-btns button{min-height:40px;font-size:.85rem;border-radius:12px;padding:4px 6px}
+@media (max-width:359px){.cs-btns{grid-template-columns:1fr 1fr}.partage-top{padding:0 9px;font-size:.78rem}.top2 h1{font-size:1.55rem}}
+
+.top2 .meta .sync{border:0!important;padding-left:0!important;margin-left:0!important}
+.partage-top{top:auto;bottom:2px;right:0}
+
+/* v5.67 : rappel de partage */
+.partage-top.appel{background:var(--accent);color:#fff;animation:appelPartage 2.4s ease-in-out infinite}
+@keyframes appelPartage{0%,100%{box-shadow:0 0 0 0 rgba(217,96,26,.45)}50%{box-shadow:0 0 0 8px rgba(217,96,26,0)}}
+@media (prefers-reduced-motion:reduce){.partage-top.appel{animation:none}}
+.feuille-corps.rp{text-align:center}
+.rp-emo{font-size:2.6rem;margin:4px 0 2px}
+.rp-t{margin:4px 0;font-size:1.05rem}
+.rp-p{margin:6px 4px 14px;color:var(--muted);font-size:.95rem;line-height:1.4}
+.rp .fp-btn{display:block;width:100%;margin-top:8px}
+.rp .fp-b2{background:#fff!important;color:var(--accent)!important;border:2px solid var(--accent)!important}
+.rp-plus{display:block;margin:12px auto 4px;font-size:.95rem}
+
+/* v5.68 : bandeau partage au milieu de l'accueil */
+.bd-partage{display:flex;align-items:center;gap:10px;width:100%;margin-top:10px;padding:9px 10px 9px 12px;border-radius:16px;border:1.5px dashed #e9a46b;background:#fff4e8;font:inherit;text-align:left;color:#5a3215;cursor:pointer}
+.bp-ic{font-size:1.5rem;flex:0 0 auto}
+.bp-t{display:flex;flex-direction:column;min-width:0;flex:1 1 auto;line-height:1.2}
+.bp-t b{font-size:.9rem}.bp-t small{font-size:.78rem;opacity:.8}
+.bp-b{flex:0 0 auto;background:var(--accent);color:#fff;font-weight:700;font-size:.85rem;padding:8px 12px;border-radius:999px}
+.bd-partage.appel{border-style:solid;border-color:var(--accent);animation:appelPartage 2.4s ease-in-out infinite}
+.pret-carte sup{font-size:.6em}
+
+.bp-court{display:none}
+@media (max-width:389px){.bp-long{display:none}.bp-court{display:inline}.bd-partage{padding:7px 8px 7px 10px;gap:8px}.bp-ic{font-size:1.3rem}.bp-b{padding:7px 11px}}
+@media (max-width:359px){
+ .top2 h1{font-size:1.35rem!important;gap:8px!important}.top2 .logo-app{width:38px!important;height:38px!important}
+ .top2 .meta,.top2 .meta .sub,.top2 .meta .sync{font-size:.72rem!important}
+ .big2.v566{margin-top:8px;gap:8px}.big2.v566 .t.ext,.big2.v566 .t.int{padding:8px 8px!important}
+ .big2.v566 .t .v{font-size:1.55rem!important}.big2.v566 .t-ic{width:24px!important;height:34px!important}
+ .carte-rc{margin-top:8px;padding:10px 10px 8px 8px}.carte-rc .poele2{width:40px!important;height:70px!important}
+ .rc-q{font-size:1rem}
+ .bd-partage{margin-top:8px}.bp-t small{display:none}.bp-t b{font-size:.84rem}
+ .carte-stk{margin-top:8px;padding:8px 12px 10px}.cs-n{font-size:1.7rem}.cs-ligne{margin:2px 0 4px}.cs-fin{font-size:.8rem}
+ .cs-alerte{font-size:.8rem;margin-top:4px}.cs-btns{margin-top:6px}.cs-btns button{min-height:38px;font-size:.8rem}
+}
+
 </style>
 </head>
 <body>
@@ -972,7 +1036,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    L'interface ne parle qu'à « Store » (données) et « Meteo » (météo).
    Données : un fichier JSON dans un dépôt GitHub privé. Météo : Open-Meteo.
    ================================================================== */
-var VERSION='5.66', VERSION_DATE='6 décembre 2026';
+var VERSION='5.68', VERSION_DATE='6 décembre 2026';
 var DEMO=false;
 var BANDS=[{lab:'Moins de 0 °C',lo:-99,hi:0},{lab:'0 à 5 °C',lo:0,hi:5},{lab:'5 à 10 °C',lo:5,hi:10},{lab:'10 à 15 °C',lo:10,hi:15},{lab:'15 °C et plus',lo:15,hi:99}];
 var EXT_SOURCES=[
@@ -1500,7 +1564,7 @@ function carteRecharge(A,fl,mai){var ae=arretEnCours(),T=texteRemplissage(A),tit
   return '<button type="button" class="carte-rc'+(T&&T.passe?' urgent':'')+'" data-go="chargement" aria-label="Prochain rechargement : ajouter un chargement">'+dessinPoele(fl.k,mai)+
     '<span class="rc-txt"><span class="rc-l">⏱ Prochain rechargement</span><b class="rc-q">'+titre+'</b>'+(sous?'<span class="rc-s">'+sous+'</span>':'')+
     (A.last?'<span class="rc-d">Dernier : '+quand(A.last.t)+'</span>':'')+'</span></button>'}
-function carteStock(A){var I=infoStock(A);
+function carteStock(A,court){var I=infoStock(A);
   if(!I)return '<section class="carte-stk vide"><div class="cs-tete"><b>📦 Mon stock</b></div><p class="cs-p">Indiquez combien de sacs vous avez en réserve : chaque chargement les décomptera, et l’application vous dira jusqu’à quand vous tenez.</p><div class="cs-btns"><button type="button" class="cs-b1" data-a="feuilleInv">Indiquer mon stock</button></div></section>';
   var ref=Math.max(I.r,(I.E.reste||0)+(I.E.conso||0),1),pc=Math.max(0,Math.min(100,Math.round(I.r/ref*100))),j=I.fs&&I.fs.jours!=null?I.fs.jours:null;
   var fin=I.r<=0?'Stock épuisé':(j==null?'':(j>90?'Plus de 3 mois de réserve':(j<=0?'Jusqu’à aujourd’hui':'Jusqu’au <b>'+dateLongue(I.fs.date+'T12:00')+'</b> · environ '+j+' jour'+(j>1?'s':''))));
@@ -1510,7 +1574,7 @@ function carteStock(A){var I=infoStock(A);
     '<div class="cs-barre"><i style="width:'+pc+'%"></i></div>'+
     (I.alerte?'<p class="cs-alerte">⚠️ Pensez à recommander des pellets</p>':'')+
     '<div class="cs-btns"><button type="button" class="cs-b1" data-a="feuilleAchat">+ J’ai acheté</button><button type="button" class="cs-b2" data-a="feuilleInv">Compter mon stock</button></div>'+
-    (mv.length?'<p class="cs-mv">'+mv.map(function(m){return (m.type==='inv'?'Compté '+nfs(m.sacs):'Acheté +'+nfs(m.sacs)+(m.prix?' ('+nf(m.prix)+' €)':''))+' · '+fds(m.t)}).join('<br>')+'</p>':'')+'</section>'}
+    (mv.length&&!court?'<p class="cs-mv">'+mv.map(function(m){return (m.type==='inv'?'Compté '+nfs(m.sacs):'Acheté +'+nfs(m.sacs)+(m.prix?' ('+nf(m.prix)+' €)':''))+' · '+fds(m.t)}).join('<br>')+'</p>':'')+'</section>'}
 function tuileStock(A){var I=infoStock(A);if(!I)return '';var ref=Math.max(I.r,(I.E.reste||0)+(I.E.conso||0),1),pc=Math.max(0,Math.min(100,Math.round(I.r/ref*100)));
   var j=I.fs&&I.fs.jours!=null?I.fs.jours:null,dFin=I.fs&&I.fs.date?new Date(I.fs.date+'T12:00:00'):null,bas=I.r<=0?'Stock épuisé':(j==null?'':(j>90?'Plus de 3 mois de réserve':(j<=0?'Jusqu’à aujourd’hui':'Jusqu’au <b class="stk-d">'+(dFin?dateLongue(I.fs.date+'T12:00'):'')+'</b><br><span class="stk-j">environ '+j+' jour'+(j>1?'s':'')+'</span>')));
   return '<button type="button" class="t stk'+(I.alerte?' alerte':'')+'" data-a="feuilleStock"><span class="stk-sac" aria-hidden="true">'+svgSac()+'</span><span class="l">Votre stock</span><span class="v">'+nfs(Math.max(0,I.r))+'<small> sac'+(I.r>=2?'s':'')+'</small></span>'+
@@ -1522,8 +1586,8 @@ function vueAccueil(){
   (ui.viaInvitation&&!estInstallee()&&(/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&'ontouchend' in document))?'<section class="card install"><h2>📲 Installez-la maintenant</h2><p class="hint">Touchez <b>Partager</b> puis <b>Sur l’écran d’accueil</b>, puis <b>Ajouter</b>, <b>avant</b> de quitter cette page : l’icône gardera la connexion.</p></section>':'')+
   '<section class="big2 v566" aria-label="Températures">'+
   '<div class="t ext"><span class="t-ic">'+IC.thermo+'</span><span class="l">Dehors <span class="sky">'+cielIcone()+'</span></span><span class="v">'+(d.v!=null?'<span class="cnt" data-val="'+d.v+'" data-dec="1">'+nf(d.v,1)+'</span><small>°C</small>':'—')+'</span><span class="n">'+esc(d.note)+(cielTexte()?' · '+esc(cielTexte()):'')+'</span></div>'+
-  '<button type="button" class="t int t-btn" data-go="temperatures" aria-label="Maison : relever les températures"><span class="t-ic">'+IC.maison+'</span><span class="l">Maison</span><span class="v">'+(mai!=null?'<span class="cnt" data-val="'+mai+'" data-dec="1">'+nf(mai,1)+'</span><small>°C</small>':'—')+'</span><span class="relever">✏️ Toucher pour relever</span></button></section>'+
-  carteRecharge(A,fl,mai)+carteStock(A)+'<span id="compteur" hidden>'+nf(A.total,A.total%1?1:0)+'</span>'+vuePremiersPas(A)+carteVoisin(A)+lignePoele();
+  '<button type="button" class="t int t-btn" data-go="temperatures" aria-label="Maison : relever les températures"><span class="t-ic">'+IC.maison+'</span><span class="l">Maison</span><span class="v">'+(mai!=null?'<span class="cnt" data-val="'+mai+'" data-dec="1">'+nf(mai,1)+'</span><small>°C</small>':'—')+'</span><span class="relever">✏️ Relever</span></button></section>'+
+  carteRecharge(A,fl,mai)+bandeauPartage()+carteStock(A,true)+'<span id="compteur" hidden>'+nf(A.total,A.total%1?1:0)+'</span>'+vuePremiersPas(A)+lignePoele();
 
   if(estLocal()){var ds=cfg.sauvegarde,nb=S.chargements.length+S.releves.length;if(nb>=10&&(!ds||Date.now()-parseDT(ds)>30*864e5))h+='<button class="lnk rappel-court" data-go="reglages">💾 Pensez à sauvegarder vos relevés</button>'}
   h+='</div>'+barreOnglets('accueil');
@@ -2113,6 +2177,51 @@ function ouvrirFeuilleVendeurs(){fermerFeuille();var dp=deptFoyer(),nomDp=dp==='
     var a=ev.target.closest('[data-v]');if(a)statistique('commande/vendeur-'+(a.getAttribute('data-v')||'x'));
     if(ev.target.closest('[data-maps]'))statistique('commande/carte')})}
 // v5.61 : « Partagez avec un voisin » après 2 semaines d'utilisation et 5 chargements, puis tous les 2 mois au plus
+// v5.67 : rappel pour partager l'application (après un chargement, pas plus d'une fois toutes les 2 semaines)
+function partageDu(){try{if(nbChargements()<5)return false;var A=analyse();if(!A.first||(Date.now()-A.first.ms)<7*864e5)return false;
+  var p=+lsBrut('suivi-partage-rappel')||0;return Date.now()>=p}catch(e){return false}}
+function reporterPartage(jours){lsPut('suivi-partage-rappel',String(Date.now()+jours*864e5))}
+function rappelPartage(){if(!partageDu()||document.querySelector('.feuille-fond'))return;var A=analyse(),j=A.first?Math.floor((Date.now()-A.first.ms)/864e5):0;
+  var lp=lienPublic()+'?via=rappel';
+  var c='<div class="rp-emo" aria-hidden="true">🏡🔥</div><p class="rp-t"><b>'+(j>=14?Math.round(j/7)+' semaines':j+' jours')+' de suivi, '+nfs(A.total)+' sacs notés !</b></p>'+
+    '<p class="rp-p">L’application vous rend service ? Un voisin, un ami ou quelqu’un de la famille se chauffe sûrement aux pellets : faites-lui découvrir, ça l’aidera à prévoir ses sacs.</p>'+
+    '<button type="button" class="fp-btn" data-f="share">'+(navigator.share?'📤 Envoyer le lien':'📋 Copier le lien')+'</button>'+
+    '<button type="button" class="fp-btn fp-b2" data-f="qr">📱 Montrer le QR code</button>'+
+    '<button type="button" class="lnk rp-plus" data-f="plus">Plus tard</button>';
+  var o=document.createElement('div');o.className='feuille-fond';
+  o.innerHTML='<div class="feuille" role="dialog" aria-modal="true" aria-label="Partager l’application"><div class="poignee" aria-hidden="true"></div><div class="feuille-barre"><span></span><b>Faites-la connaître</b><button type="button" class="f-ok f-fermer">✕</button></div><div class="feuille-corps rp">'+c+'</div></div>';
+  document.body.appendChild(o);ameliorerFeuille(o);requestAnimationFrame(function(){o.classList.add('ouverte')});reporterPartage(14);statistique('voisin/rappel');
+  o.addEventListener('click',function(ev){if(ev.target===o||ev.target.closest('.f-fermer')){fermerFeuille();return}var b=ev.target.closest('[data-f]');if(!b)return;var k=b.getAttribute('data-f');
+    if(k==='plus'){statistique('voisin/non');fermerFeuille();return}
+    reporterPartage(45);
+    if(k==='qr'){statistique('voisin/qr');montrerQR();return}
+    fermerFeuille();partagerLien('rappel')})}
+// v5.68 : bandeau « Partager » au milieu de l'accueil, et un grand merci après un partage
+function bandeauPartage(){var d=partageDu();
+  return '<button type="button" class="bd-partage'+(d?' appel':'')+'" data-a="partageVoisin"><span class="bp-ic" aria-hidden="true">🏡</span><span class="bp-t"><b class="bp-long">Un voisin se chauffe aux pellets ?</b><b class="bp-court">Un voisin a un poêle ?</b><small>Faites-lui découvrir l’appli</small></span><span class="bp-b">Partager</span></button>'}
+function partagerLien(src){var lp=lienPublic()+'?via='+(src||'lien');statistique('voisin/lien');
+  try{if(navigator.share){navigator.share({title:'Suivi pellets',text:'Je suis mes pellets avec cette appli : elle dit combien de sacs on va brûler cette semaine selon la météo 🔥',url:lp}).then(function(){grandMerci()},function(){});return}
+    navigator.clipboard.writeText(lp).then(function(){toast('Lien copié : collez-le dans un message');setTimeout(grandMerci,1200)},function(){toast(lp)})}catch(e){toast(lp)}}
+function feuillePartager(){fermerFeuille();reporterPartage(45);
+  var c='<div class="rp-emo" aria-hidden="true">🏡🔥</div><p class="rp-p">Envoyez le lien par SMS, WhatsApp ou Messenger, ou montrez le QR code : votre voisin le scanne avec son téléphone.</p>'+
+    '<button type="button" class="fp-btn" data-f="share">'+(navigator.share?'📤 Envoyer le lien':'📋 Copier le lien')+'</button><button type="button" class="fp-btn fp-b2" data-f="qr">📱 Montrer le QR code</button>';
+  var o=document.createElement('div');o.className='feuille-fond';
+  o.innerHTML='<div class="feuille" role="dialog" aria-modal="true" aria-label="Partager l’application"><div class="poignee" aria-hidden="true"></div><div class="feuille-barre"><span></span><b>Faire découvrir à un voisin</b><button type="button" class="f-ok f-fermer">✕</button></div><div class="feuille-corps rp">'+c+'</div></div>';
+  document.body.appendChild(o);ameliorerFeuille(o);requestAnimationFrame(function(){o.classList.add('ouverte')});
+  o.addEventListener('click',function(ev){if(ev.target===o||ev.target.closest('.f-fermer')){fermerFeuille();return}var b=ev.target.closest('[data-f]');if(!b)return;
+    if(b.getAttribute('data-f')==='qr'){statistique('voisin/qr');montrerQR();return}fermerFeuille();partagerLien('lien')})}
+function montrerQR(){fermerFeuille();
+  var c='<div class="fp-qr">'+qrSVG(lienPublic()+'?via=qr')+'</div><p class="rp-p">Votre voisin ouvre l’appareil photo de son téléphone et vise ce code.</p><button type="button" class="fp-btn" data-f="fait">✅ C’est fait, il l’a scanné</button>';
+  var o=document.createElement('div');o.className='feuille-fond';
+  o.innerHTML='<div class="feuille" role="dialog" aria-modal="true" aria-label="QR code"><div class="poignee" aria-hidden="true"></div><div class="feuille-barre"><span></span><b>Montrez ce code</b><button type="button" class="f-ok f-fermer">✕</button></div><div class="feuille-corps rp">'+c+'</div></div>';
+  document.body.appendChild(o);ameliorerFeuille(o);requestAnimationFrame(function(){o.classList.add('ouverte')});
+  o.addEventListener('click',function(ev){if(ev.target===o||ev.target.closest('.f-fermer')){fermerFeuille();return}if(ev.target.closest('[data-f=fait]')){fermerFeuille();setTimeout(grandMerci,350)}})}
+function grandMerci(){try{var n=(+lsBrut('suivi-partages')||0)+1;lsPut('suivi-partages',String(n));statistique('voisin/merci');
+  var o=document.createElement('div');o.className='pret';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
+  var c='';for(var i=0;i<46;i++)c+='<i style="--x:'+(Math.random()*100).toFixed(0)+'%;--d:'+(Math.random()*.8).toFixed(2)+'s;--c:'+['#d9611a','#f2b134','#2f8f5b','#3456d6','#e05a8c'][i%5]+'"></i>';
+  o.innerHTML='<div class="pret-conf" aria-hidden="true">'+c+'</div><div class="pret-carte"><div class="pret-ico">🙏</div><h2>Un grand merci !</h2><p>'+(n>1?'C’est votre '+n+'<sup>e</sup> partage, vous êtes formidable ! ':'')+'Grâce à vous, un voisin va pouvoir suivre ses pellets lui aussi. Plus on est nombreux à l’utiliser, plus elle s’améliore pour tout le monde.</p><button type="button" class="primary big">Avec plaisir 😊</button></div>';
+  document.body.appendChild(o);requestAnimationFrame(function(){o.classList.add('on')});
+  o.querySelector('button').onclick=function(){o.classList.remove('on');setTimeout(function(){o.remove()},300);render()}}catch(e){}}
 function carteVoisin(A){try{if(!A||!A.first||A.total<5)return '';var jours=Math.floor((Date.now()-A.first.ms)/864e5);if(jours<14)return '';
   var v=lsBrut('suivi-voisin');if(v==='fait'&&false)return '';if(v&&Date.now()<+v)return '';
   var dur=jours>=60?Math.floor(jours/30)+' mois':(jours>=28?Math.floor(jours/7)+' semaines':jours+' jours');
@@ -2350,7 +2459,7 @@ function confirmer(ico,titre,sous,suite){try{var o=document.createElement('div')
   var fini=false;function go(){if(fini)return;fini=true;o.classList.remove('on');setTimeout(function(){if(o.parentNode)o.remove()},300);suite()}
   o.addEventListener('click',go);setTimeout(go,1800)}catch(e){suite()}}
 function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('on')},4500)}
-function lienPublic(){return location.origin+location.pathname}
+function lienPublic(){var OFF='https://benoit-1.github.io/suivi-chauffage/';try{if(location.protocol!=='https:'||!/github\.io$/.test(location.hostname))return OFF;return location.origin+location.pathname.replace(/index\.html$/,'')}catch(e){return OFF}}
 function copier(id){var t=document.getElementById(id);try{navigator.clipboard.writeText(t.value).then(function(){toast('Copié')},function(){t.select();toast('Sélectionné : faites Copier')})}catch(e){t.select();toast('Sélectionné : faites Copier')}}
 
 app.addEventListener('click',function(ev){
@@ -2398,6 +2507,7 @@ app.addEventListener('click',function(ev){
   else if(a==='commune'){ui.commune=!ui.commune;render()}
   else if(a==='plus'||a==='moins'||a==='set'){ui.charge=a==='set'?+b.getAttribute('data-n'):Math.max(0.5,Math.min(10,ui.charge+(a==='plus'?0.5:-0.5)));var cv=document.getElementById('cv');if(cv){cv.textContent=nf(ui.charge,ui.charge%1?1:0);cv.nextSibling.textContent=ui.charge>=2?'sacs':'sac';cv.classList.remove('pop');void cv.offsetWidth;cv.classList.add('pop')}}
   else if(a==='heure'){ui.autreHeure=true;render()}
+  else if(a==='partageVoisin'){b.classList.remove('appel');statistique('voisin/bandeau');feuillePartager()}
   else if(a==='sousStats'){ui.sousStats=b.getAttribute('data-s');render();try{window.scrollTo(0,0)}catch(e){}}
   else if(a==='pieceVue'){var pv=b.getAttribute('data-p');ui.pieceVue=pv?pv:null;var y0=window.scrollY;render();try{window.scrollTo(0,y0)}catch(e){}}
   else if(a==='onglet'){ui.onglet=b.getAttribute('data-o');render()}
@@ -2442,7 +2552,7 @@ app.addEventListener('submit',function(ev){
     var aeC=arretEnCours();if(aeC){aeC.au=parseDT(t)>parseDT(aeC.du)?t:nowDT();if(parseDT(aeC.au)-parseDT(aeC.du)<15*6e4)aeC.sup=true;aeC.maj=Date.now();S.foyer.maj=Date.now()}
     S.chargements.push({id:newId(),t:t,sacs:ui.charge,par:moi(),saison:F().saison,maj:Date.now()});sauver('Chargement : '+sacsTxt(ui.charge)+(moi()?' par '+moi():''));
     var n=ui.charge;ui.charge=1;ui.autreHeure=false;ui.fete=true;ui.paletteAnim=Math.ceil(n);jouerPellets();statistique(numeroAppareil()?'chargement/'+numeroAppareil():'chargement');var nbc=nbChargements(),pret2=false;try{pret2=rateAvant==null&&analyse().rate!=null}catch(x){}
-    confirmer('🔥',sacsTxt(n)+' noté'+(n>=2?'s':''),nbc===1?'👏 Bravo ! Plus qu’une étape.':'Merci !',function(){aller('accueil');if(nbc===1)toast('👏 Bravo ! Premier chargement noté, plus qu’une étape.');if(pret2)setTimeout(feterAppliPrete,2600);
+    confirmer('🔥',sacsTxt(n)+' noté'+(n>=2?'s':''),nbc===1?'👏 Bravo ! Plus qu’une étape.':'Merci !',function(){aller('accueil');if(nbc===1)toast('👏 Bravo ! Premier chargement noté, plus qu’une étape.');if(pret2)setTimeout(feterAppliPrete,2600);else setTimeout(rappelPartage,3200);
       var c=document.getElementById('compteur');if(c){c.classList.add('pop')}});return}
   if(f.id==='fTemp'){var temps={},nb=0;Array.prototype.forEach.call(f.querySelectorAll('[data-piece]'),function(el){var v=num(el.value);if(v!=null&&v>-30&&v<45){temps[el.getAttribute('data-piece')]=Math.round(v*10)/10;nb++}});
     var ext=f.ext?num(f.ext.value):null;

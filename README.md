@@ -172,6 +172,8 @@ Le numéro de version est affiché en bas de chaque écran de l'application. Apr
 
 | Version | Date | Changements |
 |---|---|---|
+| 5.68 | 6 décembre 2026 | Bandeau « Un voisin a un poêle ? Partager » au milieu de l'accueil (il pulse quand c'est le moment). Grand merci avec confettis après un partage (lien envoyé ou QR scanné). Accueil encore resserré sur petit écran. |
+| 5.67 | 6 décembre 2026 | Accueil compact : tout tient sur un écran de téléphone. Bouton « 🏡 Partager » toujours visible en haut, et rappel pour faire connaître l'application après un chargement (au plus toutes les 2 semaines, 45 jours après un partage). Le QR code et le lien mènent toujours à l'adresse officielle. |
 | 5.66 | 6 décembre 2026 | Nouvel accueil : Dehors, Maison (toucher pour relever), Prochain rechargement, Mon stock (avec J'ai acheté / Compter mon stock). Barre du bas à 4 boutons avec Rechargement au milieu. Les achats de pellets se notent aussi depuis la page Rechargement. |
 | 5.65 | 6 décembre 2026 | Accueil allégé (tout tient sur un écran). Statistiques en 3 onglets : Consommation, Pièces, Météo. Historique devient une vraie page. Nouveau : courbe des températures pièce par pièce avec la température dehors, pièces qui perdent le plus de chaleur la nuit, podium des pièces les plus froides. |
 | 5.64 | 2 décembre 2026 | Prévision plus fiable : un écart anormalement long (poêle éteint non signalé) est ignoré, et le prochain remplissage est donné en fourchette (« entre 13 h et 16 h »), l'alerte arrivant au début de la fourchette. |

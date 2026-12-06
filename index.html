@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Suivi pellets, version 5.64 du 2 décembre 2026 -->
+<!-- Suivi pellets, version 5.65 du 2 décembre 2026 -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -861,6 +861,49 @@ body:has(.onglets-bas) .ob-espace{height:8px}
 @media (prefers-color-scheme:dark){.voisin{background:linear-gradient(135deg,#3a2414,#2b1b10);border-color:#7a4a25;color:#fbe9d8}.vo-tete span{color:#e9b88f}.vo-b2{background:transparent;color:#ffb27a}.vo-b3{color:#e9b88f}}
 .f.confid>span{line-height:1.45}
 
+/* v5.65 : légende de la courbe par pièce */
+.leg-pc{display:flex;flex-wrap:wrap;gap:6px 14px;margin:4px 0 6px;font-size:.9rem;color:var(--muted)}
+.leg-pc span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.leg-pc i{width:14px;height:4px;border-radius:2px;display:inline-block}
+
+.pc-chips{display:flex;flex-wrap:wrap;gap:8px;padding:2px 0 10px}
+.card .pc-chips button{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:#fff!important;color:#2b2b2b!important;border-radius:999px;padding:6px 12px;font:inherit;font-size:.9rem;min-height:36px;white-space:nowrap;cursor:pointer;box-shadow:none;width:auto}
+.card .pc-chips button i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.card .pc-chips button.on{background:var(--accent)!important;border-color:var(--accent);color:#fff!important;font-weight:600}
+.card .pc-chips button.on i{box-shadow:0 0 0 2px #fff}
+
+/* v5.65 : la nuit et par grand froid */
+.card .sous{margin:0 0 10px;color:var(--muted);font-size:.92rem}
+.nuits{display:grid;gap:8px}
+.nt{display:grid;grid-template-columns:minmax(90px,38%) 1fr auto;align-items:center;gap:10px;font-size:.95rem}
+.nt-n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nt-b{height:10px;background:var(--line);border-radius:6px;overflow:hidden}
+.nt-b i{display:block;height:100%;background:linear-gradient(90deg,#7fb3e0,var(--cold));border-radius:6px}
+.nt b{min-width:3.2em;text-align:right;color:var(--cold)}
+.card .conseil{background:#fff6e8;border:1px solid #f3d3a6;border-radius:12px;padding:10px 12px;margin:12px 0 0;font-size:.93rem}
+.card .h3{font-size:1rem;margin:18px 0 8px}
+.podium{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.podium li{display:grid;grid-template-columns:1fr auto;gap:0 10px;padding:9px 12px;border-radius:12px;background:#f4f7fb}
+.podium li small{grid-column:1/-1;color:var(--muted);font-size:.82rem}
+@media (max-width:359px){.nt{grid-template-columns:1fr auto}.nt-b{grid-column:1/-1;grid-row:2}}
+
+/* v5.65 : petits onglets de Statistiques */
+.sous-onglets{display:flex;gap:6px;background:#eef2f7;border-radius:14px;padding:4px;margin:4px 0 14px;position:sticky;top:6px;z-index:5;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.sous-onglets button{flex:1 1 0;border:0;background:transparent!important;color:#4a5566!important;border-radius:11px;padding:9px 4px;font:inherit;font-size:.9rem;font-weight:600;min-height:40px;cursor:pointer;white-space:nowrap;box-shadow:none}
+.sous-onglets button.on{background:#fff!important;color:var(--accent)!important;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+@media (max-width:359px){.sous-onglets button{font-size:.8rem}}
+.det.voir-stats{display:block;width:100%;text-align:left;line-height:1.35}
+.det.voir-stats b{display:block;color:var(--accent);margin-top:2px}
+
+/* v5.65 : carte voisin en une ligne */
+.voisin.vo-court{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 14px}
+.vo-court .vo-emo{font-size:1.5rem;flex:0 0 auto}
+.vo-court .vo-t{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.vo-court .vo-t b{font-size:.95rem}.vo-court .vo-t span{font-size:.85rem;opacity:.8}
+.vo-court .vo-b1{flex:0 0 auto;min-height:38px;padding:6px 14px;border-radius:999px;font-size:.9rem}
+.vo-court .vo-x{flex:0 0 auto;width:34px;height:34px;min-height:0;border-radius:50%;border:0;background:transparent;font-size:1.3rem;line-height:1;color:inherit;opacity:.55;padding:0;box-shadow:none}
+.rappel-court{display:block;margin:10px auto 0;font-size:.9rem}
+
 </style>
 </head>
 <body>
@@ -881,7 +924,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    L'interface ne parle qu'à « Store » (données) et « Meteo » (météo).
    Données : un fichier JSON dans un dépôt GitHub privé. Météo : Open-Meteo.
    ================================================================== */
-var VERSION='5.64', VERSION_DATE='2 décembre 2026';
+var VERSION='5.65', VERSION_DATE='6 décembre 2026';
 var DEMO=false;
 var BANDS=[{lab:'Moins de 0 °C',lo:-99,hi:0},{lab:'0 à 5 °C',lo:0,hi:5},{lab:'5 à 10 °C',lo:5,hi:10},{lab:'10 à 15 °C',lo:10,hi:15},{lab:'15 °C et plus',lo:15,hi:99}];
 var EXT_SOURCES=[
@@ -1262,6 +1305,52 @@ function scatterSVG(A){
   pts.forEach(function(x){g+='<circle cx="'+X(x.ext).toFixed(1)+'" cy="'+Y(x.rate).toFixed(1)+'" r="6" fill="var(--accent)" fill-opacity="0.82" stroke="var(--surface)" stroke-width="1.5"><title>'+fds(x.from)+' : '+nf(x.rate,2)+' sac/j à '+deg(x.ext)+'</title></circle>'});
   return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Sacs par jour selon la température extérieure">'+g+'</svg>';
 }
+// v5.65 : courbe des températures de chaque pièce, jour par jour, avec la température dehors
+// v5.65 : ce que chaque pièce perd pendant la nuit (relevé du soir → relevé du lendemain matin)
+function nuitsPieces(A){var rel=(A.rel||[]).slice().sort(function(a,b){return a.t<b.t?-1:1}),ps=pieces(),res=ps.map(function(pc){return {nom:pc.nom,d:[],dFroid:[]}});
+  for(var i=0;i<rel.length-1;i++){var r=rel[i],h=+String(r.t).slice(11,13);if(h<17||h>23)continue;
+    var m=null;for(var k=i+1;k<rel.length;k++){var hk=+String(rel[k].t).slice(11,13),dh=(parseDT(rel[k].t)-parseDT(r.t))/36e5;if(dh>16)break;if(dh>=8&&hk>=5&&hk<=10){m=rel[k];break}}
+    if(!m)continue;var dh2=(parseDT(m.t)-parseDT(r.t))/36e5,jm=jourMeteo(m.t),e=jm?jm.min:null;
+    ps.forEach(function(pc,j){var a=tempPiece(r,pc),b=tempPiece(m,pc);if(a==null||b==null)return;var chute=(a-b)*10/dh2;res[j].d.push(chute);if(e!=null&&e<3)res[j].dFroid.push(chute)})}
+  return res.filter(function(x){return x.d.length>=3}).map(function(x){return {nom:x.nom,n:x.d.length,moy:avg(x.d),froid:x.dFroid.length>=2?avg(x.dFroid):null}})}
+function carteNuitsFroid(A){var N=nuitsPieces(A),S2=(A.salles||[]).filter(function(x){return x.froid!=null&&x.n}),h='';
+  if(!N.length&&S2.length<2)return '';
+  h+='<section class="card"><h2>La nuit et par grand froid</h2>';
+  if(N.length){var tri=N.slice().sort(function(a,b){return b.moy-a.moy}),mx=Math.max.apply(null,tri.map(function(x){return x.moy}))||1;
+    h+='<p class="sous">Ce que chaque pièce perd entre le relevé du soir et celui du lendemain matin (ramené à 10 h de nuit).</p><div class="nuits">';
+    tri.forEach(function(x,i){var w=Math.max(4,Math.min(100,x.moy/mx*100));h+='<div class="nt"><span class="nt-n">'+(i===0&&tri.length>1?'🥶 ':'')+esc(x.nom)+'</span><span class="nt-b"><i style="width:'+w.toFixed(0)+'%"></i></span><b>'+(x.moy>0?'−':'+')+nf(Math.abs(x.moy),1)+'°</b></div>'});
+    h+='</div>';var fr=tri.filter(function(x){return x.froid!=null});
+    if(fr.length)h+='<p class="hint">Les nuits de gel (moins de 3° dehors) : '+fr.map(function(x){return esc(x.nom)+' −'+nf(Math.max(0,x.froid),1)+'°'}).join(' · ')+'.</p>';
+    if(tri.length>1&&tri[0].moy-tri[tri.length-1].moy>=0.8)h+='<p class="conseil">💡 « '+esc(tri[0].nom)+' » se refroidit nettement plus vite que les autres pièces : une fenêtre, une porte ou un mur à surveiller ?</p>'}
+  if(S2.length>=2){var po=S2.slice().sort(function(a,b){return a.froid-b.froid}).slice(0,3),med=['🥇','🥈','🥉'];
+    h+='<h3 class="h3">Les pièces les plus froides quand il fait moins de 5° dehors</h3><ol class="podium">';
+    po.forEach(function(x,i){h+='<li><span>'+med[i]+' '+esc(x.nom)+'</span><b>'+deg(x.froid)+'</b>'+(x.doux!=null?'<small>'+deg(x.doux)+' par temps doux</small>':'')+'</li>'});h+='</ol>'}
+  return h+'<p class="hint">Calculé avec vos relevés : plus vous en faites matin et soir, plus c’est précis.</p></section>'}
+function courbePiecesSVG(A){var ps=pieces(),fin=new Date(),jrs=[];
+  for(var k=20;k>=0;k--){var d=new Date(fin.getFullYear(),fin.getMonth(),fin.getDate()-k);jrs.push(ymd(d))}
+  var parJour={};(A.rel||[]).forEach(function(r){var j=String(r.t).slice(0,10);(parJour[j]=parJour[j]||[]).push(r)});
+  var COUL=['#d9601a','#8e44ad','#16a085','#c0392b','#b7950b','#2c3e50'];
+  var series=ps.map(function(pc,i){return {nom:pc.nom,c:COUL[i%COUL.length],v:jrs.map(function(j){var a=(parJour[j]||[]).map(function(r){return tempPiece(r,pc)}).filter(function(x){return x!=null});return a.length?avg(a):null})}}).filter(function(s){return s.v.filter(function(x){return x!=null}).length>=2});
+  if(!series.length)return '';
+  // v5.65 : on peut choisir une pièce
+  var choix=ui.pieceVue,tous=series;if(choix!=null&&!series.some(function(s){return s.nom===choix}))choix=null;
+  var puces='<div class="pc-chips" role="group" aria-label="Choisir une pièce"><button type="button" data-a="pieceVue" data-p=""'+(choix==null?' class="on" aria-pressed="true"':'')+'>Toutes</button>'+
+    tous.map(function(s){return '<button type="button" data-a="pieceVue" data-p="'+esc(s.nom)+'"'+(choix===s.nom?' class="on" aria-pressed="true"':'')+'><i style="background:'+s.c+'"></i>'+esc(s.nom)+'</button>'}).join('')+'</div>';
+  if(choix!=null)series=series.filter(function(s){return s.nom===choix});
+  var ext=jrs.map(function(j){var m=S.meteo[j];return m&&typeof m.moy==='number'?m.moy:null});
+  var tout=[];series.forEach(function(s){s.v.forEach(function(x){if(x!=null)tout.push(x)})});ext.forEach(function(x){if(x!=null)tout.push(x)});
+  var lo=Math.floor(Math.min.apply(null,tout)/5)*5,hi=Math.ceil(Math.max.apply(null,tout)/5)*5;if(hi-lo<10)hi=lo+10;
+  var W=360,H=230,L=34,Rr=10,T=12,B=26,n=jrs.length,X=function(i){return L+(W-L-Rr)*i/(n-1)},Y=function(v){return T+(H-T-B)*(1-(v-lo)/(hi-lo))},g='';
+  for(var t=lo;t<=hi;t+=5)g+='<line x1="'+L+'" x2="'+(W-Rr)+'" y1="'+Y(t)+'" y2="'+Y(t)+'" stroke="var(--line)"/><text x="'+(L-6)+'" y="'+(Y(t)+4)+'" text-anchor="end" font-size="12" fill="var(--muted)">'+t+'°</text>';
+  [0,7,14,20].forEach(function(i){g+='<text x="'+X(i)+'" y="'+(H-8)+'" text-anchor="'+(i===0?'start':i===20?'end':'middle')+'" font-size="12" fill="var(--muted)">'+fds(jrs[i])+'</text>'});
+  function trace(v,c,pointille,nom){var p='',pts='';v.forEach(function(x,i){if(x==null)return;var cx=X(i).toFixed(1),cy=Y(x).toFixed(1);p+=(p?' L':'M')+cx+' '+cy;pts+='<circle cx="'+cx+'" cy="'+cy+'" r="2.6" fill="'+c+'"><title>'+esc(nom)+' · '+fds(jrs[i])+' : '+nf(x,1)+' °C</title></circle>'});
+    return '<path d="'+p+'" fill="none" stroke="'+c+'" stroke-width="2.2" stroke-linejoin="round"'+(pointille?' stroke-dasharray="5 4"':'')+'/>'+pts}
+  g+=trace(ext,'var(--cold)',true,'Dehors');series.forEach(function(s){g+=trace(s.v,s.c,false,s.nom)});
+  var leg=puces+'<div class="leg-pc">'+series.map(function(s){return '<span><i style="background:'+s.c+'"></i>'+esc(s.nom)+'</span>'}).join('')+'<span><i style="background:var(--cold)"></i>Dehors</span></div>';
+  return leg+'<div class="chart"><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Température de chaque pièce et température dehors, sur 3 semaines">'+g+'</svg></div>'+(choix!=null?resumePiece(A,choix,series[0],ext):'')}
+function resumePiece(A,nom,s,ext){var x=(A.salles||[]).filter(function(y){return y.nom===nom})[0];if(!x)return '';
+  var vals=s.v.filter(function(v){return v!=null}),last=vals.length?vals[vals.length-1]:null,ecs=[];s.v.forEach(function(v,i){if(v!=null&&ext[i]!=null)ecs.push(v-ext[i])});
+  return '<div class="kv"><div><span>Moyenne de la saison</span><b>'+deg(x.moy)+'</b></div><div><span>Plus froid relevé</span><b>'+deg(x.min)+'</b></div><div><span>Quand il fait moins de 5° dehors</span><b>'+deg(x.froid)+'</b></div><div><span>Quand il fait 5° ou plus dehors</span><b>'+deg(x.doux)+'</b></div>'+(ecs.length?'<div><span>Écart moyen avec dehors (3 sem.)</span><b>+'+nf(avg(ecs),1)+' °C</b></div>':'')+'</div>'}
 function timelineSVG(A){
   var iv=A.iv.slice(-30);if(iv.length<2)return '';
   var W=360,H=220,L=36,Rr=30,T=14,B=26; // v5.15 : taille téléphone
@@ -1361,14 +1450,10 @@ function vueAccueil(){
   '<div class="t ext"><span class="t-ic">'+IC.thermo+'</span><span class="l">Dehors <span class="sky">'+cielIcone()+'</span></span><span class="v">'+(d.v!=null?'<span class="cnt" data-val="'+d.v+'" data-dec="1">'+nf(d.v,1)+'</span><small>°C</small>':'—')+'</span><span class="n">'+esc(d.note)+(cielTexte()?' · '+esc(cielTexte()):'')+'</span></div>'+
   '<div class="t int"><span class="t-ic">'+IC.maison+'</span><span class="l">Maison</span><span class="v">'+(mai!=null?'<span class="cnt" data-val="'+mai+'" data-dec="1">'+nf(mai,1)+'</span><small>°C</small>':'—')+'</span><span class="n">'+(dr?'moyenne de '+ni+' pièce'+(ni>1?'s':'')+' · '+quand(dr.t):'aucun relevé encore')+'</span></div>'+
   '<div class="t sacs s2"><div><span class="l">Sacs consommés</span><div class="row-b"><span class="v cnt" id="compteur" data-val="'+A.total+'" data-dec="'+(A.total%1?1:0)+'">'+nf(A.total,A.total%1?1:0)+'</span><span class="n">'+(A.first?'depuis le '+dateLongue(A.first.t):'cette saison')+'</span></div></div>'+dessinPoele(fl.k,mai)+'</div>'+tuileStock(A)+'</section>'+
-  vuePremiersPas(A)+vuePrevision(A)+
   '<section class="acts"><button class="act a1" data-go="temperatures"><span class="ic" aria-hidden="true">'+IC.thermo+'</span><span><b>Relever les températures</b><span class="s">pièce par pièce, 30 secondes</span></span></button>'+
-  '<button class="act a2" data-go="chargement"><span class="ic" aria-hidden="true">'+IC.sac+'</span><span><b>Ajouter un chargement</b><span class="s">noter les sacs versés</span></span></button></section>'+ligneRemplissage(A)+carteVoisin(A)+lignePoele()+(tuileStock(A)?'':vueStock(A))+vuePalette(A)+vueAnDernier(A);
-  if(A.last)h+='<p class="last">Dernier chargement : '+quand(A.last.t)+(A.last.par?' par '+esc(A.last.par):'')+'</p>';
-  if(A.rate!=null)h+='<p class="last">En moyenne <b>'+nf(A.rate,2)+' sac par jour</b> cette saison</p>';
-  h+=lignePartage();
-  if(estLocal()){var ds=cfg.sauvegarde,nb=S.chargements.length+S.releves.length;if(nb>=10&&(!ds||Date.now()-parseDT(ds)>30*864e5))h+='<button class="det rappel" data-go="reglages">💾 Pensez à sauvegarder vos relevés</button>'}
-  if(feteDuJour())h+='<p class="last fete-msg">'+FETES[feteDuJour()].ico+' '+FETES[feteDuJour()].msg+'</p>';
+  '<button class="act a2" data-go="chargement"><span class="ic" aria-hidden="true">'+IC.sac+'</span><span><b>Ajouter un chargement</b><span class="s">noter les sacs versés</span></span></button></section>'+ligneRemplissage(A)+vuePremiersPas(A)+carteVoisin(A)+lignePoele()+(tuileStock(A)?'':vueStock(A));
+
+  if(estLocal()){var ds=cfg.sauvegarde,nb=S.chargements.length+S.releves.length;if(nb>=10&&(!ds||Date.now()-parseDT(ds)>30*864e5))h+='<button class="lnk rappel-court" data-go="reglages">💾 Pensez à sauvegarder vos relevés</button>'}
   h+='</div>'+barreOnglets('accueil');
   return h;
 }
@@ -1397,38 +1482,44 @@ function vueChargement(){
   return h;
 }
 function vueDetails(){
-  var A=analyse(),R=F(),h='<div class="wrap">'+entete('Détails de la saison',true);
-  h+='<section class="tiles"><div class="tile"><span class="lab">Sacs</span><span class="val">'+nf(A.total,A.total%1?1:0)+'</span><span class="note">'+nf(A.kg/1000,2)+' t</span></div>'+
+  var A=analyse(),R=F(),histo=ui.tab==='histo',h='';
+  h+='<!--§conso--><section class="tiles"><div class="tile"><span class="lab">Sacs</span><span class="val">'+nf(A.total,A.total%1?1:0)+'</span><span class="note">'+nf(A.kg/1000,2)+' t</span></div>'+
     '<div class="tile"><span class="lab">Moyenne</span><span class="val">'+(A.rate!=null?nf(A.rate,2):'—')+'</span><span class="note">sac par jour</span></div>'+
     '<div class="tile"><span class="lab">Dehors moyen</span><span class="val ext">'+(A.extMoy!=null?nf(A.extMoy,1)+'°':'—')+'</span><span class="note">entre chargements</span></div>'+
     '<div class="tile"><span class="lab">Coût</span><span class="val">'+nf(A.cout)+' €</span><span class="note">'+nf(R.prixSac,2)+' € le sac</span></div></section>';
-  h+='<section class="card"><h2>Sacs par jour selon le froid</h2><div class="chart">'+scatterSVG(A)+'</div>';
+  h+=vuePrevision(A)+'<!--§conso--><section class="card"><h2>Sacs par jour selon le froid</h2><div class="chart">'+scatterSVG(A)+'</div>';
   if(A.reg){h+='<div class="kv">';var exs=A.iv.filter(function(x){return x.ext!=null}).map(function(x){return x.ext}),tmn=Math.min.apply(null,exs),tmx=Math.max.apply(null,exs);
     [-5,0,5,10].forEach(function(t){var ok=exs.length&&t>=tmn-4&&t<=tmx+4;h+='<div><span>Par '+nf(t)+' °C dehors</span><b>'+(ok?nf(Math.max(0,predict(A.reg,t)),2)+' sac/j':'<span style="color:var(--muted);font-weight:500">pas encore de mesure</span>')+'</b></div>'});h+='<div><span>Chaque degré plus froid</span><b>'+(A.reg.b<0?'+':'')+nf(-A.reg.b,2)+' sac/j</b></div></div>'}
   h+='</section>';
-  if(A.salles.some(function(x){return x.n})){var multi=A.salles.length>1;
-    h+='<section class="card"><h2>Températures par pièce</h2><div class="tablewrap"><table><thead><tr><th>Pièce</th><th class="num">Moyenne</th><th class="num">Mini</th><th class="num">Maxi</th><th class="num">Dehors &lt; 5°</th><th class="num">Dehors ≥ 5°</th>'+(multi?'<th class="num">Écart</th>':'')+'</tr></thead><tbody>';
+  h+='<!--§pieces-->';if(A.salles.some(function(x){return x.n})){var multi=A.salles.length>1;
+    var cp=courbePiecesSVG(A);h+='<section class="card"><h2>Températures par pièce</h2>'+(cp?cp+'<p class="hint">Moyenne de vos relevés de chaque jour, sur les 3 dernières semaines. En pointillé bleu : la température dehors.</p>':'')+'<div class="tablewrap"><table><thead><tr><th>Pièce</th><th class="num">Moyenne</th><th class="num">Mini</th><th class="num">Maxi</th><th class="num">Dehors &lt; 5°</th><th class="num">Dehors ≥ 5°</th>'+(multi?'<th class="num">Écart</th>':'')+'</tr></thead><tbody>';
     A.salles.forEach(function(x,i){h+='<tr><td>'+esc(x.nom)+'</td><td class="num"><b>'+deg(x.moy)+'</b></td><td class="num">'+deg(x.min)+'</td><td class="num">'+deg(x.max)+'</td><td class="num">'+deg(x.froid)+'</td><td class="num">'+deg(x.doux)+'</td>'+(multi?'<td class="num">'+(i===0?'réf.':(x.ecart!=null?(x.ecart>0?'+':'')+nf(x.ecart,1)+'°':'—'))+'</td>':'')+'</tr>'});
     h+='</tbody></table></div><p class="hint">Écart par rapport à « '+esc(A.salles[0].nom)+' ». La colonne « Dehors &lt; 5° » montre les pièces qui souffrent quand il fait froid.</p></section>'}
+  h+='<!--§pieces-->'+carteNuitsFroid(A)+'<!--§conso-->';
   if(A.iv.some(function(x){return x.ext!=null})){var mxr=Math.max.apply(null,A.bands.map(function(b){return b.rate||0}))||1;
     h+='<section class="card"><h2>Par tranche de température</h2><div class="tablewrap"><table><thead><tr><th>Dehors</th><th class="num">Jours</th><th class="num">Sac/jour</th><th style="width:30%"></th><th class="num">€/jour</th></tr></thead><tbody>';
     A.bands.forEach(function(b){h+='<tr><td>'+b.lab+'</td><td class="num">'+(b.days?nf(b.days,1):'—')+'</td><td class="num">'+(b.rate!=null?nf(b.rate,2):'—')+'</td><td>'+(b.rate!=null?'<span class="bar" style="width:'+(b.rate/mxr*100).toFixed(0)+'%"></span>':'')+'</td><td class="num">'+(b.rate!=null?nf(b.rate*R.prixSac,2):'—')+'</td></tr>'});
     h+='</tbody></table></div>';
     if(A.sig!=null)h+='<div class="kv"><div><span>Signature de la maison</span><b>'+nf(A.sig,2)+' kg/j par °C d’écart</b></div><div><span>1 °C de plus dedans</span><b>≈ +'+nf(A.sig/R.poidsSac,2)+' sac/j</b></div></div>';
     h+='</section>'}
-  var tl=timelineSVG(A);if(tl)h+='<section class="card"><h2>Au fil de la saison</h2>'+tl+'</section>';
-  var jours=Object.keys(S.meteo).filter(function(k){return k<=ymd(new Date())}).sort().reverse().slice(0,7);
+  h+='<!--§conso-->';var tl=timelineSVG(A);if(tl)h+='<section class="card"><h2>Au fil de la saison</h2>'+tl+'</section>';
+  h+='<!--§conso-->'+vuePalette(A)+vueAnDernier(A)+'<!--§meteo-->';var jours=Object.keys(S.meteo).filter(function(k){return k<=ymd(new Date())}).sort().reverse().slice(0,7);
   if(jours.length){h+='<section class="card"><h2>Météo à '+esc(R.commune)+'</h2><div class="tablewrap"><table><thead><tr><th>Jour</th><th class="num">Mini</th><th class="num">Maxi</th><th class="num">Moyenne</th></tr></thead><tbody>';
     jours.forEach(function(k){var m=S.meteo[k];h+='<tr><td>'+fds(k)+'</td><td class="num">'+deg(m.min)+'</td><td class="num">'+deg(m.max)+'</td><td class="num ext">'+deg(m.moy)+'</td></tr>'});
     h+='</tbody></table></div><p class="hint">Données météo : Open-Meteo.com</p></section>'}
-  h+='<section class="card" id="journal"><h2>Journal</h2><div class="seg"><button data-a="onglet" data-o="chargements" class="'+(ui.onglet==='chargements'?'on':'')+'">Chargements ('+A.ch.length+')</button><button data-a="onglet" data-o="releves" class="'+(ui.onglet==='releves'?'on':'')+'">Températures ('+A.rel.length+')</button></div>';
+  h+='<!--§histo-->'+(A.last?'<p class="last">Dernier chargement : '+quand(A.last.t)+(A.last.par?' par '+esc(A.last.par):'')+'</p>':'')+'<section class="card" id="journal"><h2>Journal</h2><div class="seg"><button data-a="onglet" data-o="chargements" class="'+(ui.onglet==='chargements'?'on':'')+'">Chargements ('+A.ch.length+')</button><button data-a="onglet" data-o="releves" class="'+(ui.onglet==='releves'?'on':'')+'">Températures ('+A.rel.length+')</button></div>';
   if(ui.onglet==='chargements'){h+='<ul class="list">';A.ch.slice().reverse().slice(0,40).forEach(function(c){h+='<li><span><b>'+sacsTxt(c.sacs)+'</b> · '+fdt(c.t)+(c.par?' · '+esc(c.par):'')+'</span><button class="x" data-a="del" data-k="chargements" data-id="'+esc(c.id)+'" aria-label="Supprimer">×</button></li>'});h+='</ul>'}
   else{h+='<ul class="list">';A.rel.slice().reverse().slice(0,40).forEach(function(r){var v=intOf(r);h+='<li><span><b>'+deg(v)+'</b> maison'+(r.ext!=null?' · '+deg(r.ext)+' dehors':'')+' · '+fdt(r.t)+(r.par?' · '+esc(r.par):'')+'</span><button class="x" data-a="del" data-k="releves" data-id="'+esc(r.id)+'" aria-label="Supprimer">×</button></li>'});h+='</ul>'}
   h+='<div class="row"><button data-a="csv">'+(ui.csv?'Masquer':'Exporter pour Excel (CSV)')+'</button></div>';
   if(ui.csv)h+='<textarea id="csv" readonly aria-label="Données CSV">'+esc(csv(A))+'</textarea><div class="row"><button data-a="copycsv">Copier</button><span class="hint" id="csvmsg"></span></div>';
   h+='</section>';
   if(R.historique&&R.historique.length){h+='<section class="card"><h2>Saisons précédentes</h2><ul class="list">';R.historique.slice().reverse().forEach(function(x){h+='<li><span><b>'+esc(x.label)+'</b> · '+nf(x.sacs)+' sacs · '+(x.jours?nf(x.sacs/x.jours,2)+' sac/j':'')+(x.ext!=null?' · '+deg(x.ext)+' dehors':'')+'</span></li>'});h+='</ul></section>'}
-  return h+'</div>'+barreOnglets(ui.tab==='histo'?'histo':'stats');
+  // v5.65 : Historique = sa propre page ; Statistiques = 3 petits onglets
+  var parts={conso:'',pieces:'',meteo:'',histo:''};h.split('<!--§').forEach(function(p){var k=p.indexOf('-->');if(k<0)return;var n=p.slice(0,k);if(parts[n]!=null)parts[n]+=p.slice(k+3)});
+  if(histo)return '<div class="wrap">'+entete('Historique',true)+parts.histo+lignePartage()+'</div>'+barreOnglets('histo');
+  var so=ui.sousStats||'conso';if(so==='pieces'&&!parts.pieces)so='conso';
+  var ong=[['conso','🔥 Consommation'],['pieces','🏠 Pièces'],['meteo','⛅ Météo']].filter(function(o){return o[0]!=='pieces'||parts.pieces}).map(function(o){return '<button type="button" data-a="sousStats" data-s="'+o[0]+'"'+(so===o[0]?' class="on" aria-pressed="true"':'')+'>'+o[1]+'</button>'}).join('');
+  return '<div class="wrap">'+entete('Statistiques',true)+'<div class="sous-onglets" role="group" aria-label="Rubriques">'+ong+'</div>'+(parts[so]||'<section class="card"><p class="hint">Pas encore de données ici.</p></section>')+'</div>'+barreOnglets('stats');
 }
 function vueReglages(){
   var R=F(),src=R.extSource||'auto',h='<div class="wrap">'+entete('Réglages',true);
@@ -1947,6 +2038,8 @@ function ouvrirFeuilleVendeurs(){fermerFeuille();var dp=deptFoyer(),nomDp=dp==='
 function carteVoisin(A){try{if(!A||!A.first||A.total<5)return '';var jours=Math.floor((Date.now()-A.first.ms)/864e5);if(jours<14)return '';
   var v=lsBrut('suivi-voisin');if(v==='fait'&&false)return '';if(v&&Date.now()<+v)return '';
   var dur=jours>=60?Math.floor(jours/30)+' mois':(jours>=28?Math.floor(jours/7)+' semaines':jours+' jours');
+  // v5.65 : version courte sur l'accueil (une ligne)
+  return '<section class="voisin vo-court" aria-label="Partager l’application"><span class="vo-emo" aria-hidden="true">🏡</span><div class="vo-t"><b>'+dur+' de suivi, bravo !</b><span>Un voisin se chauffe aux pellets ?</span></div><button type="button" class="vo-b1" data-a="voisinPartager">Partager</button><button type="button" class="vo-x" data-a="voisinNon" aria-label="Plus tard">×</button></section>';
   return '<section class="voisin" aria-label="Partager l’application"><div class="vo-tete"><span class="vo-emo" aria-hidden="true">🏡</span><div><b>Bravo, '+dur+' de suivi !</b><span>'+nfs(A.total)+' sacs notés depuis le '+dateLongue(A.first.t)+'.</span></div></div>'+
     '<p>Un voisin, un ami ou quelqu’un de la famille se chauffe aussi aux pellets ? Faites-lui découvrir l’application.</p>'+
     '<div class="vo-btns"><button type="button" class="vo-b1" data-a="voisinPartager">📤 Envoyer le lien</button><button type="button" class="vo-b2" data-a="voisinQR">Montrer le QR</button><button type="button" class="vo-b3" data-a="voisinNon">Plus tard</button></div></section>'}catch(e){return ''}}
@@ -1971,9 +2064,9 @@ function quandH(x){var d=new Date(Math.round(x/36e5)*36e5),now=new Date(),j0=new
 function ligneRemplissage(A){if(arretEnCours())return '';
   var fen=fenetreRemplissage(A);if(!fen||fen.tot<=Date.now())return '';
   var b=quandH(fen.ms),a=quandH(fen.tot),txt;
-  if(fen.tot>=fen.ms-36e5||(a.j===b.j&&a.h===b.h))txt=b.j+' vers '+b.h+' h';
-  else if(a.j===b.j)txt=b.j+' entre '+a.h+' h et '+b.h+' h';
-  else txt='entre '+a.j+' '+a.h+' h et '+b.j+' '+b.h+' h';
+  if(fen.tot>=fen.ms-36e5||(a.j===b.j&&a.h===b.h))txt=b.j+' vers '+b.h+' h';
+  else if(a.j===b.j)txt=b.j+' entre '+a.h+' h et '+b.h+' h';
+  else txt='entre '+a.j+' '+a.h+' h et '+b.j+' '+b.h+' h';
   return '<p class="remplir">⏱ Prochain remplissage prévu <b>'+txt+'</b></p>'}
 function nfs(x){return nf(x,Math.abs(x%1)>1e-9?1:0)}
 function anDernier(){var x=S&&S.foyer&&S.foyer.anDernier;return x&&x.sacs>0&&x.debut&&x.fin&&x.fin>x.debut?x:null}
@@ -2227,6 +2320,8 @@ app.addEventListener('click',function(ev){
   else if(a==='commune'){ui.commune=!ui.commune;render()}
   else if(a==='plus'||a==='moins'||a==='set'){ui.charge=a==='set'?+b.getAttribute('data-n'):Math.max(0.5,Math.min(10,ui.charge+(a==='plus'?0.5:-0.5)));var cv=document.getElementById('cv');if(cv){cv.textContent=nf(ui.charge,ui.charge%1?1:0);cv.nextSibling.textContent=ui.charge>=2?'sacs':'sac';cv.classList.remove('pop');void cv.offsetWidth;cv.classList.add('pop')}}
   else if(a==='heure'){ui.autreHeure=true;render()}
+  else if(a==='sousStats'){ui.sousStats=b.getAttribute('data-s');render();try{window.scrollTo(0,0)}catch(e){}}
+  else if(a==='pieceVue'){var pv=b.getAttribute('data-p');ui.pieceVue=pv?pv:null;var y0=window.scrollY;render();try{window.scrollTo(0,y0)}catch(e){}}
   else if(a==='onglet'){ui.onglet=b.getAttribute('data-o');render()}
   else if(a==='del'){var k=b.getAttribute('data-k'),id=b.getAttribute('data-id');S[k]=S[k].filter(function(x){return x.id!==id});(S.supprimes=S.supprimes||[]).push(id);sauver('Suppression');render();toast('Supprimé')}
   else if(a==='csv'){ui.csv=!ui.csv;render()}

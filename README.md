@@ -172,6 +172,7 @@ Le numéro de version est affiché en bas de chaque écran de l'application. Apr
 
 | Version | Date | Changements |
 |---|---|---|
+| 5.66 | 6 décembre 2026 | Nouvel accueil : Dehors, Maison (toucher pour relever), Prochain rechargement, Mon stock (avec J'ai acheté / Compter mon stock). Barre du bas à 4 boutons avec Rechargement au milieu. Les achats de pellets se notent aussi depuis la page Rechargement. |
 | 5.65 | 6 décembre 2026 | Accueil allégé (tout tient sur un écran). Statistiques en 3 onglets : Consommation, Pièces, Météo. Historique devient une vraie page. Nouveau : courbe des températures pièce par pièce avec la température dehors, pièces qui perdent le plus de chaleur la nuit, podium des pièces les plus froides. |
 | 5.64 | 2 décembre 2026 | Prévision plus fiable : un écart anormalement long (poêle éteint non signalé) est ignoré, et le prochain remplissage est donné en fourchette (« entre 13 h et 16 h »), l'alerte arrivant au début de la fourchette. |
 | 5.63 | 2 décembre 2026 | Prévisions recalées sur les derniers jours : on compare ce que le calcul prévoyait pour les 5 derniers chargements (7 jours) avec ce qui a vraiment été brûlé, et on corrige (×0,75 à ×1,6). L’heure du prochain remplissage, la date de fin du stock et la prévision de la semaine suivent mieux un poêle qui consomme plus que la moyenne. |
